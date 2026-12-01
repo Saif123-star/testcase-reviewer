@@ -1,0 +1,309 @@
+{
+  "page_id": "1719304300",
+  "selection_policy": "current_page_storage_references_only",
+  "current_page_attachment_filenames": [
+    "login.png",
+    "image-20260910-070414-20260911-043132.png",
+    "image (7)-20260830-092315.png",
+    "Customer List -1.jpg",
+    "Customer View - Overview (1)-20260928-052142.jpg",
+    "image-20261104-124149.png",
+    "TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+    "image-20261104-124208.png",
+    "Item_Desc.xlsx",
+    "API_Details (2) (1).xlsx",
+    "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx"
+  ],
+  "available_attachment_count": 35,
+  "downloaded_attachment_count": 11,
+  "skipped_attachment_count": 24,
+  "attachments": [
+    {
+      "id": "att1801617638",
+      "title": "image-20261104-124208.png",
+      "saved_as": "image-20261104-124208.png",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\image-20261104-124208.png",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/image-20261104-124208.png",
+      "media_type": "image/png",
+      "size": 1654196,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "image-20261104-124208.png",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1801617638/download"
+    },
+    {
+      "id": "att1801257482",
+      "title": "image-20261104-124149.png",
+      "saved_as": "image-20261104-124149.png",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\image-20261104-124149.png",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/image-20261104-124149.png",
+      "media_type": "image/png",
+      "size": 1654196,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "image-20261104-124149.png",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1801257482/download"
+    },
+    {
+      "id": "att1793130778",
+      "title": "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx",
+      "saved_as": "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 22001,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": false,
+      "referenced_in_current_content": true,
+      "image_saved_as": null,
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1793130778/download"
+    },
+    {
+      "id": "att1719960096",
+      "title": "Item_Desc.xlsx",
+      "saved_as": "Item_Desc.xlsx",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\Item_Desc.xlsx",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/Item_Desc.xlsx",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 24780,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": false,
+      "referenced_in_current_content": true,
+      "image_saved_as": null,
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1719960096/download"
+    },
+    {
+      "id": "att1760297016",
+      "title": "TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+      "saved_as": "TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+      "media_type": "image/jpeg",
+      "size": 4334664,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "TCFR Plus+ PM Stamp and Reward-20260928-053614.jpg",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1760297016/download"
+    },
+    {
+      "id": "att1760690209",
+      "title": "Customer View - Overview (1)-20260928-052142.jpg",
+      "saved_as": "Customer View - Overview (1)-20260928-052142.jpg",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\Customer View - Overview (1)-20260928-052142.jpg",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/Customer View - Overview (1)-20260928-052142.jpg",
+      "media_type": "image/jpeg",
+      "size": 4186698,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "Customer View - Overview (1)-20260928-052142.jpg",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1760690209/download"
+    },
+    {
+      "id": "att1744995172",
+      "title": "API_Details (2) (1).xlsx",
+      "saved_as": "API_Details (2) (1).xlsx",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\API_Details (2) (1).xlsx",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/API_Details (2) (1).xlsx",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 40632,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": false,
+      "referenced_in_current_content": true,
+      "image_saved_as": null,
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1744995172/download"
+    },
+    {
+      "id": "att1743618176",
+      "title": "image-20260910-070414-20260911-043132.png",
+      "saved_as": "image-20260910-070414-20260911-043132.png",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\image-20260910-070414-20260911-043132.png",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/image-20260910-070414-20260911-043132.png",
+      "media_type": "image/png",
+      "size": 130381,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "image-20260910-070414-20260911-043132.png",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1743618176/download"
+    },
+    {
+      "id": "att1727006952",
+      "title": "image (7)-20260830-092315.png",
+      "saved_as": "image (7)-20260830-092315.png",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\image (7)-20260830-092315.png",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/image (7)-20260830-092315.png",
+      "media_type": "image/png",
+      "size": 1120286,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "image (7)-20260830-092315.png",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1727006952/download"
+    },
+    {
+      "id": "att1724187005",
+      "title": "Customer List -1.jpg",
+      "saved_as": "Customer List -1.jpg",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\Customer List -1.jpg",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/Customer List -1.jpg",
+      "media_type": "image/jpeg",
+      "size": 1391487,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "Customer List -1.jpg",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1724187005/download"
+    },
+    {
+      "id": "att1719173266",
+      "title": "login.png",
+      "saved_as": "login.png",
+      "path": "C:\\Users\\MOHD~1.SAI\\AppData\\Local\\Temp\\confluence-WCRM030104-18hhidrr\\attachments\\login.png",
+      "path_posix": "C:/Users/MOHD~1.SAI/AppData/Local/Temp/confluence-WCRM030104-18hhidrr/attachments/login.png",
+      "media_type": "image/png",
+      "size": 40560,
+      "attachment_version": null,
+      "attachment_version_when": null,
+      "is_image": true,
+      "referenced_in_current_content": true,
+      "image_saved_as": "login.png",
+      "download_url": "https://tdem.atlassian.net/wiki/rest/api/content/1719304300/child/attachment/att1719173266/download"
+    }
+  ],
+  "skipped_attachments": [
+    {
+      "id": "att1797062911",
+      "title": "image-20261030-115538.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1796833569",
+      "title": "image-20261030-115513.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1760624723",
+      "title": "Edit Vehicle Information-20260928-052006.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1745518714",
+      "title": "DATA_MAP (3) (2).xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1745322059",
+      "title": "Item_Desc (4) (2).xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719829134",
+      "title": "DATA_MAP.xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719993034",
+      "title": "API_Details.xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1738932228",
+      "title": "Edit Vehicle Information-20260906-162910-20260908-123047.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1726972275",
+      "title": "Item_Desc .xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1726972482",
+      "title": "Edit Vehicle Information-20260829-074341.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1725825445",
+      "title": "Customer View - Overview-20260828-130621.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1724776707",
+      "title": "Edit Vehicle Information-20260827-110639.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1723957561",
+      "title": "Customer View - Overview-20260827-083634.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1724186998",
+      "title": "image-20260825-095426.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1721434242",
+      "title": "Customer View - Overview-20260826-053914.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719664992",
+      "title": "Customer View - Overview-20260825-112108.jpg",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1720320590",
+      "title": "image-20260825-093450.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719304341",
+      "title": "DATA_MAP_Vehicle_Information_Section.xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719075061",
+      "title": "API_Data_Map_Details_Vehicle_Information_Section.xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719304335",
+      "title": "Item_Desc_Vehicle_Information_Section.xlsx",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719009492",
+      "title": "3-20260824-095208.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719304329",
+      "title": "2-20260824-095142.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719075055",
+      "title": "image-20260824-103013.png",
+      "reason": "not_referenced_in_current_page_content"
+    },
+    {
+      "id": "att1719304323",
+      "title": "apps_dashboard.png",
+      "reason": "not_referenced_in_current_page_content"
+    }
+  ]
+}

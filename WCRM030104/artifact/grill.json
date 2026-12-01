@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.0",
+  "functionKey": "WCRM030104",
+  "status": "agreed",
+  "page": {
+    "id": "1719304300",
+    "title": "[WCRM030104] Vehicle Information Section",
+    "version": 51,
+    "when": "2026-11-04T12:42:54.998Z",
+    "url": "https://tdem.atlassian.net/wiki/spaces/TC1/pages/1719304300/WCRM030104+Vehicle+Information+Section",
+    "spaceKey": "TC1"
+  },
+  "sources": {
+    "api": "v2",
+    "page": {
+      "id": "1719304300",
+      "version": 51,
+      "when": "2026-11-04T12:42:54.998Z"
+    },
+    "attachments": {
+      "image-20261104-124208.png": {
+        "id": "att1801617638",
+        "version": 1,
+        "file": "image-20261104-124208.png"
+      },
+      "Item_Desc_Vehicle_Information_Section.xlsx": {
+        "id": "att1719304335",
+        "version": 1,
+        "file": "Item_Desc_Vehicle_Information_Section.xlsx",
+        "source": "confluence"
+      },
+      "API_Data_Map_Details_Vehicle_Information_Section.xlsx": {
+        "id": "att1719075061",
+        "version": 1,
+        "file": "API_Data_Map_Details_Vehicle_Information_Section.xlsx",
+        "source": "confluence"
+      },
+      "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx": {
+        "id": "att1793130778",
+        "version": 1,
+        "file": "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx",
+        "source": "confluence"
+      }
+    },
+    "fingerprint": "page:1719304300@51|API_Data_Map_Details_Vehicle_Information_Section.xlsx@1|DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx@1|image-20261104-124208.png@1|Item_Desc_Vehicle_Information_Section.xlsx@1"
+  },
+  "identified": {
+    "objective": "The Vehicle Detail pop-up allows users to view and update selected vehicle information. Certain vehicle-related fields are editable, while other details are displayed as read-only. The pop-up also provides access to vehicle Information, TCFR+ Information, Sales Information, Used Car Information, and Insurance Information associated with the selected vehicle.",
+    "preCondition": "- User shall log in through TASC / Microsoft login and open the CRM application.\n- User shall have authorization to access the Customer screen and Vehicle Detail information.\n- A vehicle shall be selected in the Vehicle Information section of the Customer View screen before the user clicks the View Vehicle Detail icon.",
+    "postCondition": "- When the user closes the pop-up, the system shall return to the Customer View screen.\n- After click on Save Vehicle Information button, can save the vehicle information entered by the user.",
+    "modes": [
+      {
+        "name": "Edit Mode",
+        "section": "Pop-up Header",
+        "description": "The system shall display the modal title \"Edit Vehicle Information\" on the left. The right side of the header shall display the Selected Vehicle context (License Plate & Province code), Vehicle Information shall display the selected vehicle’s License Plate and Province. If the selected vehicle is a KINTO subscription vehicle, the system shall also display the KINTO indicator. The header shall also contain the Close icon button.",
+        "source": "dr-page:Screen Mode"
+      }
+    ],
+    "fields": [
+      {
+        "label": "License Plate / Province",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "VIN / Chassis",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Series",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Maker / Brand",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Model",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Model Code",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Color / Year",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Latest Mileage",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Vehicle Usage Type",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Registration Date",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Latest Service Date",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Average Mileage per Day",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "AFI Expiry Date",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "AFI Service Interval",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Warranty Expiry",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Toyota Care Package",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Province",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Fuel Type",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Delivery Date",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Vehicle Age",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "AFC Expiry Date",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Customer Group",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "T-Connect",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "T-Connect Member Name",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Alive X",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Alive X Member Name",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Alive X Member Code",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "TCFR+ Participation Status",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "TCFR+ Participation Date",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "TCFR+ Tier Status",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Tier Received Date",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Tier Upgrade Service Visit Progress",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Policy No.",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Insurance Type",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Insurance Company",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Coverage Start Date",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Insurance Expiry Date",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Legal Owner",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Expand All / Hide All",
+        "section": "Action Buttons",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Close",
+        "section": "Action Buttons",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Hide/Expand Section Arrow",
+        "section": "Vehicle Information",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Hide/Expand Section Arrow",
+        "section": "Connected Services & Membership",
+        "source": "item-desc:ui-components"
+      },
+      {
+        "label": "Hide/Expand Section Arrow",
+        "section": "Insurance Information",
+        "source": "item-desc:ui-components"
+      }
+    ],
+    "actions": [
+      {
+        "label": "EVT_001 OnLoad",
+        "state": "System opens the Vehicle Detail popup, retrieves the selected vehicle detail dataset, and renders Vehicle Information, Connected Services & Membership, and Insu",
+        "source": "item-desc:ui-events"
+      },
+      {
+        "label": "EVT_002 Click",
+        "state": "System toggles all collapsible sections between expanded and collapsed states.",
+        "source": "item-desc:ui-events"
+      },
+      {
+        "label": "EVT_003 Click",
+        "state": "System toggles the Vehicle Information section visibility.",
+        "source": "item-desc:ui-events"
+      },
+      {
+        "label": "EVT_004 Click",
+        "state": "System toggles the Connected Services & Membership section visibility.",
+        "source": "item-desc:ui-events"
+      },
+      {
+        "label": "EVT_005 Click",
+        "state": "System toggles the Insurance Information section visibility.",
+        "source": "item-desc:ui-events"
+      },
+      {
+        "label": "EVT_006 Navigate",
+        "state": "System closes the Vehicle Detail popup and returns focus to the originating Customer View screen.",
+        "source": "item-desc:ui-events"
+      }
+    ],
+    "permissions": [
+      {
+        "Role": "TMT",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR-Admin",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR-Manager",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR-Users(Staff)",
+        "Screen Access": "Y"
+      }
+    ],
+    "apis": [
+      {
+        "value": "API-001",
+        "source": "api-map:API_EndPoints"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UX-001",
+        "title": "Screen UX",
+        "image": "image-20261104-124208.png",
+        "source": "dr-page:UX Design"
+      }
+    ],
+    "figma": [
+      {
+        "url": "https://www.figma.com/design/YOzP9s2yKCJr4yf6XlNPAO/Toyota-%7C-TopsCRM-Design?node-id=16837-41250&t=BTKbRLnFZRovzqjd-0",
+        "fileKey": "YOzP9s2yKCJr4yf6XlNPAO",
+        "nodeId": "16837:41250",
+        "source": "dr-page:UX Design"
+      }
+    ],
+    "images": [
+      "image-20261104-124208.png"
+    ],
+    "workbooks": {
+      "Item_Desc_": "Item_Desc_Vehicle_Information_Section.xlsx",
+      "API_Data_Map_Details_": "API_Data_Map_Details_Vehicle_Information_Section.xlsx",
+      "DATA_MAP_": "DATA_MAP_WCRM030104_Vehicle_Information_Section.xlsx"
+    },
+    "missing": [],
+    "conflictReview": [
+      {
+        "id": "dr_vs_ux",
+        "status": "checked"
+      },
+      {
+        "id": "dr_vs_item_desc",
+        "status": "checked"
+      },
+      {
+        "id": "api_map_vs_data_map",
+        "status": "checked"
+      },
+      {
+        "id": "rules_vs_workbook",
+        "status": "checked"
+      },
+      {
+        "id": "flow_consistency",
+        "status": "checked"
+      }
+    ],
+    "candidateReviews": [
+      {
+        "id": "CHK-01",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-007"
+      },
+      {
+        "id": "CHK-02",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-006"
+      },
+      {
+        "id": "CHK-03",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-001"
+      },
+      {
+        "id": "CHK-04",
+        "disposition": "dismissed",
+        "rationale": "Action Buttons in Item_Desc is a control grouping equivalent to the DR Action Area; the underlying controls and purpose align."
+      },
+      {
+        "id": "CHK-05",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-004"
+      },
+      {
+        "id": "CHK-06",
+        "disposition": "gap",
+        "question": "What are the exact response property names for the Province and Sub-Category option value and display label? The sources identify tb_m_crm_province.PRV_CD/PRV_DESC and VEH_TYP/Vehicle Category Description, but no JSON response schema for API_WCRM030104_003 or _005; these names are needed to bind dropdown labels and submitted codes.",
+        "blocking": true,
+        "rationale": "The dropdowns cannot reliably display option labels or submit the correct codes without response property names; the API workbook has no response schema for the user-specified selector endpoints."
+      },
+      {
+        "id": "CHK-07",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-004"
+      },
+      {
+        "id": "CHK-08",
+        "disposition": "gap",
+        "question": "Should the UI show API-only HTTP error messages ERR0026, ERRD0010401, and ERRD0010402?",
+        "blocking": false,
+        "rationale": "The DR documents a general retrieval-failure path; exact HTTP wording and partial-section retry behavior are optional technical details that do not alter the successful journey."
+      },
+      {
+        "id": "CHK-09",
+        "disposition": "dismissed",
+        "rationale": "EVT_002 through EVT_005 document Expand All/Hide All and each section toggle; Save is additionally defined by developer-decision-001 as EVT_WCRM030104_016."
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "CONFLICT-001",
+        "topic": "Connected Services & Membership section vs DR/UX section structure",
+        "sourceA": "Item_Desc.md L23-L32: T-Connect and Alive X components are in section \"Connected Services & Membership\"; L34-L38 TCFR+ components use that same section.",
+        "sourceB": "DR page L59-L64 and UX-001 image: the displayed sections are Vehicle Information, TCFR+ Information, Sales Information, Used Car Information, and Insurance Information; no Connected Services & Membership section is shown.",
+        "impact": "The section structure and placement of connected-service and membership fields are not aligned across requirements and design.",
+        "question": "Should the screen follow the DR/UX sections or retain the Item_Desc Connected Services & Membership section and its separate fields?",
+        "candidate": "CHK-03",
+        "resolution": "Use the current five DR/UX sections: Vehicle Information, TCFR+ Information, Sales Information, Used Car Information, and Insurance Information. Connected Services & Membership is deprecated; its attributes move as specified in the developer's scope answer. Do not recreate a separate Connected Services & Membership section."
+      },
+      {
+        "id": "CONFLICT-002",
+        "topic": "Editability and mandatory state of vehicle fields",
+        "sourceA": "DR page L59, L209-L227: License Plate, Province, Customer Group, and Sub-Category are editable; License Plate and Province are mandatory. UX-001 visibly shows plate/province required markers and editable controls for these fields and the two selectors.",
+        "sourceB": "Item_Desc.md L7 and L28 marks License Plate / Province and Customer Group as Display Field, non-editable and non-mandatory; DR page L341 also says all Vehicle Information fields remain display-only after successful load.",
+        "impact": "The field permissions and required checks determine whether users can update vehicle records and what Save validates.",
+        "question": "Which rule is correct for License Plate, Province, Customer Group, and Sub-Category: editable as specified in the DR/UX, or display-only as stated in Item_Desc and the DR success behavior?",
+        "resolution": "Only License Plate (required), Province (required), Customer Group (optional), and Sub-Category (optional; dependent on Customer Group and cleared when Customer Group changes) are editable. All other Vehicle Information fields and all other sections are display-only."
+      },
+      {
+        "id": "CONFLICT-003",
+        "topic": "Initial expanded/collapsed state of detail sections",
+        "sourceA": "DR page L59 and L159 and Item_Desc.md L41-L43: sections are collapsed by default.",
+        "sourceB": "UX-001 image: Vehicle Information, TCFR+ Information, Sales Information, Used Car Information, and Insurance Information are all visibly expanded in the supplied design.",
+        "impact": "The initial popup state differs and affects the first view and user navigation.",
+        "question": "Should the popup open with all sections collapsed as specified in the DR/Item_Desc, or expanded as shown in UX-001?",
+        "resolution": "All five sections are collapsed by default; each section has an individual arrow, and Expand All/Hide All controls all sections."
+      },
+      {
+        "id": "CONFLICT-004",
+        "topic": "API identifier mismatch between endpoint and DATA_MAP",
+        "sourceA": "API_Data_Map_Details.md L7 identifies the GET endpoint as API-001.",
+        "sourceB": "DATA_MAP.md L7 and L73-L134 identify the entity and field mappings as API_WCRM030104_001.",
+        "impact": "The API-to-entity/field mapping cannot be linked by a common identifier without an explicit crosswalk.",
+        "question": "What is the canonical API identifier or crosswalk between API-001 and API_WCRM030104_001?",
+        "candidate": "CHK-05, CHK-07",
+        "resolution": "Use canonical API_WCRM030104_001 through API_WCRM030104_005 identifiers. API-001 etc. are shorthand only; API_WCRM030104_001 is the canonical read API and _002 is the canonical save API."
+      },
+      {
+        "id": "CONFLICT-005",
+        "topic": "Editable-field API maxima conflict with DR and DATA_MAP storage lengths",
+        "sourceA": "developer-decision-001: PUT body specifies licensePlate max 20, provinceCode max 10, customerGroupCode max 20, and subCategoryCode max 100, mapped respectively to RGN_NO, RGN_PRV_CD, CUST_OWN_CD, and VEH_TYP.",
+        "sourceB": "dr-page L142 specifies License Plate max 5; DATA_MAP.md L11-L67 specifies RGN_NO VARCHAR(10), RGN_PRV_CD VARCHAR(5), CUST_OWN_CD VARCHAR(15), and VEH_TYP VARCHAR(2).",
+        "impact": "The stated accepted input lengths exceed some mapped storage lengths and conflict with the DR plate limit; save may reject or lose values unless validation or transformation rules are clarified.",
+        "question": "For the write fields, do the DATA_MAP column lengths need to be increased to support the developer-stated API maxima, or should the API maxima be reduced to the current storage limits? License Plate also conflicts with the DR's 5-character limit. If a transformation is intended, specify it; otherwise longer accepted values cannot be stored without truncation or rejection.",
+        "resolution": "The DATA_MAP storage widths are authoritative; do not expand storage. API and validation maxima are: License Plate licensePlate max 10 for RGN_NO VARCHAR(10), correcting DR ERR0002 from 5 to 10; Province provinceCode max 5 for RGN_PRV_CD VARCHAR(5); Customer Group customerGroupCode max 15 for CUST_OWN_CD VARCHAR(15); Sub-Category subCategoryCode max 2 for VEH_TYP VARCHAR(2). The subCategoryCode request transmits the enum code, not the label."
+      },
+      {
+        "id": "CONFLICT-006",
+        "topic": "Active component scope and legacy Item_Desc inventory",
+        "sourceA": "Item_Desc.md L5-L49 contains 43 CMP_VIS_* component IDs, including Connected Services & Membership, and does not contain CMP_WCRM030104_001..058 or the Cancel/Save controls.",
+        "sourceB": "DR page L52-L76, L158-L202 and UX-001 show five current sections, selected-vehicle context/KINTO, a Customer View popup trigger, section arrows, Expand All/Hide All, Cancel and Save; the developer specified active scope CMP_WCRM030104_001..058 and exclusions.",
+        "impact": "Without applying the current scope correction, the deprecated Item_Desc section and fields absent from the current design could be carried into scope, while current DR/UX controls and aliases could be omitted.",
+        "question": "Which component inventory controls the current screen scope and how should legacy Item_Desc names be mapped or excluded?",
+        "candidate": "CHK-02",
+        "resolution": "Apply the developer-specified active scope CMP_WCRM030104_001..058 across Vehicle Information, TCFR+ Information, Sales Information, Used Car Information, and Insurance Information. Include the View Vehicle Detail trigger, selected-vehicle context card (plate/province and KINTO indicator), individual section arrows, Expand All/Hide All, Cancel, and Save. Use the current DR/UX labels and workbook labels as aliases where they align. Connected Services & Membership is deprecated; move only the attributes identified for the current sections and exclude deprecated/backend-only/legacy fields. Do not invent a per-field CMP_WCRM030104-to-CMP_VIS_* identifier crosswalk; the downloaded Item_Desc uses CMP_VIS_* IDs."
+      },
+      {
+        "id": "CONFLICT-007",
+        "topic": "Save control and event missing from Item_Desc",
+        "sourceA": "DR page L64, L67, L200 and UX-001 show Save / Save Vehicle Information as an available popup action.",
+        "sourceB": "Item_Desc.md L45-L49 lists Expand All/Hide All, Close and section arrows, and L53-L60 has no Save event; developer-decision-001 specifies PUT API_WCRM030104_002 and EVT_WCRM030104_016.",
+        "impact": "Save must be represented in the active scope and connected to the specified write operation despite its omission from the downloaded component/event sheet.",
+        "question": "Is Save in scope even though the downloaded Item_Desc omits its component and event?",
+        "candidate": "CHK-01",
+        "resolution": "Yes. Save is in scope and uses PUT /api/v1/customers/{customerId}/vehicles/{vinNo}, canonical API_WCRM030104_002, event EVT_WCRM030104_016, with the body mappings and constraints recorded in developer-decision-001."
+      }
+    ],
+    "validations": [
+      {
+        "rule": "ON_Load: Unable to retrieve Vehicle data during page load.",
+        "message": "Unable to retrieve data during page load.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "ON_Load: User is not authenticated or is not permitted to open the function.",
+        "message": "Access denied.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: User clicks Save without modifying any editable data.",
+        "message": "No Changes to Save.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Close / Navigate: User attempts to leave after changing editable vehicle information without saving.",
+        "message": "Changes have been made. Do you wish to proceed?",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: Vehicle information is saved successfully.",
+        "message": "Record save successfully.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: An unexpected system error occurs during save.",
+        "message": "An unexpected error occurred, please contact administrator.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: License Plate is blank.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: Province is blank.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Save: License Plate exceeds the configured maximum 10 characters length.",
+        "message": "{field} must not exceed {max} characters.",
+        "source": "developer-decision-005 (corrects dr-page L142)"
+      },
+      {
+        "rule": "Save Vehicle Information: Selected Sub-Category is not valid for the selected Customer Group.",
+        "message": "Sub-Category does not match the selected Customer Group.",
+        "source": "dr-page:Validation Rules (Error Messages)"
+      },
+      {
+        "rule": "Format Checking: The Vehicle Detail pop-up contains display and editable both fields.",
+        "message": "",
+        "source": "dr-page:⬆ Pre-Submit Validations (Frontend Check)"
+      },
+      {
+        "rule": "Mandatory Selection Validation: The pop-up is opened for the selected vehicle from Customer View and allowed to open, edit, and view the screen.",
+        "message": "",
+        "source": "dr-page:⬆ Pre-Submit Validations (Frontend Check)"
+      },
+      {
+        "rule": "User Permission / Access Validation: Access to the Vehicle Detail pop-up shall follow role-based access control rules defined in NEW CRM. Only authorized users shall be allowed to open, edit, and view the screen.",
+        "message": "",
+        "source": "dr-page:Post-Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Referential Integrity Checks: The system shall retrieve and display information for the currently selected vehicle from the Customer View screen; if the related customer, vehicle, or insurance data cannot be retrieved, the system shall stop the load and show the applicable screen-specific error from Validation Rules.",
+        "message": "",
+        "source": "dr-page:Post-Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Operation Flow Check: The Vehicle Detail pop-up shall open only from the View Vehicle Detail icon for the selected vehicle.",
+        "message": "",
+        "source": "dr-page:Post-Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Business Rule Validation: If the vehicle is not enrolled in a service or membership program, the corresponding participation status shall indicate non-participation. Membership information shall be displayed only when enrolment information is available.",
+        "message": "",
+        "source": "dr-page:Post-Submit Validations (Business Validations)"
+      }
+    ],
+    "candidateCount": 9,
+    "candidateIds": [
+      "CHK-01",
+      "CHK-02",
+      "CHK-03",
+      "CHK-04",
+      "CHK-05",
+      "CHK-06",
+      "CHK-07",
+      "CHK-08",
+      "CHK-09"
+    ],
+    "decisions": [
+      {
+        "id": "developer-decision-001",
+        "question": "What write API and request mapping saves the editable vehicle fields? The DR and UX include Save, but Item_Desc has no save component/event and the API workbook defines only a read-only GET. Provide the write endpoint/payload, or confirm Save is out of scope and specify the required DR/UX correction.",
+        "answer": "Save is in scope: PUT /api/v1/customers/{customerId}/vehicles/{vinNo}, canonical API_WCRM030104_002, event EVT_WCRM030104_016. Body: licensePlate -> tb_m_crm_gen_vehicle.RGN_NO (required, max 20, regex ^[ก-๙A-Za-z0-9\\-\\s]+$); provinceCode -> RGN_PRV_CD (required, max 10); customerGroupCode -> CUST_OWN_CD (nullable, max 20); subCategoryCode -> VEH_TYP (nullable, max 100)."
+      },
+      {
+        "id": "developer-decision-002",
+        "question": "What is the complete read-side contract for the DR/UX fields and selectors: does the retrieval API return the Sales and Used Car properties mapped in DATA_MAP, and what master-data source supplies Province, Customer Group, and dependent Sub-Category options?",
+        "answer": "Read API is canonical API_WCRM030104_001 GET /api/v1/customers/{customerId}/vehicles/{vinNo}; optional includeTcfrInfo, includeSalesInfo, includeUsedCarInfo, and includeInsuranceInfo flags are true. It supplies the listed section data and covers all required mapped fields. Dropdowns: Province API_WCRM030104_003, Customer Groups API_WCRM030104_004, dependent Sub-Categories API_WCRM030104_005; sub-categories refetch on Customer Group change (EVT_WCRM030104_005)."
+      },
+      {
+        "id": "developer-decision-003",
+        "question": "Apply the developer-specified active component scope CMP_WCRM030104_001..058 and source-derived labels, aliases, placements, and exclusions",
+        "answer": "Use the supplied active scope range CMP_WCRM030104_001..058 across five sections; do not invent a per-field crosswalk to the workbook CMP_VIS_* IDs. Vehicle Information labels: License Plate, Province, VIN / Chassis, Maker / Brand, Series, Model, Exterior Color, Interior Color, Fuel Type, Delivery Date, Vehicle Age, Registration Date, Vehicle Usage Type, Last Service Mileage, Average Mileage per Day, Latest Service Date, AFC Expiry Date, Customer Group, Sub-Category. Item_Desc aliases include License Plate / Province split into editable License Plate and Province; Latest Mileage shown as Last Service Mileage. Item_Desc Color / Year is not a combined UX label; the image shows Exterior Color and Interior Color and no production-year field. TCFR+ Information: Join Status, Join Flag, Join Date, PM Service for Upgrade (Times), Tier Status, Tier Received Date, Service Intervals and Rewards popup; aliases from Item_Desc are TCFR+ Participation Status to Join Status, TCFR+ Participation Date to Join Date, TCFR+ Tier Status to Tier Status, and Tier Upgrade Service Visit Progress to PM Service for Upgrade. Sales Information: Sale Dealer Code and Name, Sale Branch Code and Name, Salesman Code, Salesman Name, Delivery Date, Alive X Member Code, AFC Extension Status, Customer Condition, Remarks; Alive X Member Code is moved from deprecated Connected Services & Membership. Used Car Information: UC Dealer Code and Name, Used Car Branch Code and Name, Salesman Name, UC Delivery Date, AFC Expired Date for Used Car. Insurance Information: Insurance Company, Policy No., Policy Type, Insurance Class, Garage Type, Vehicle Code, Effective From, Effective To; Item_Desc aliases are Insurance Type to Policy Type, Coverage Start Date to Effective From, and Insurance Expiry Date to Effective To. Include the View Vehicle Detail popup trigger, title and selected-vehicle context card with plate/province and KINTO indicator, individual arrows, Expand All/Hide All, Cancel, and Save. All five sections start collapsed. Exclude the deprecated Connected Services & Membership section and its standalone T-Connect, T-Connect Member Name, Alive X status/member name, and other fields not represented in the current DR/UX; also exclude Item_Desc Model Code, AFI Expiry Date, AFI Service Interval, Warranty Expiry, Toyota Care Package, and Legal Owner because they are absent from the current five-section design. Sources: Item_Desc.md L5-L49, raw/page.md L52-L76 and L158-L324, and UX-001 image."
+      },
+      {
+        "id": "developer-decision-004",
+        "question": "Record developer-supplied selector API routes and available source/dependency evidence for API_WCRM030104_003..005",
+        "answer": "API_WCRM030104_003 is GET /api/v1/master/provinces; its source is tb_m_crm_province with value PRV_CD and display PRV_DESC per Item_Desc.md L23 and DATA_MAP.md L35. API_WCRM030104_004 is GET /api/v1/master/customer-groups; customer group options use key/value as specified by the developer, with CUST_OWN_CD referring to Customer Master in DATA_MAP.md L34-L35. API_WCRM030104_005 is GET /api/v1/master/customer-groups/{customerGroupId}/sub-categories; its options depend on the selected group, refetch on group change, and the previous sub-category is cleared on change. DATA_MAP.md maps subCategory to VEH_TYP and Vehicle Category Description and identifies Code Master; exact JSON response property names are not present in the workbook and remain open."
+      },
+      {
+        "id": "developer-decision-005",
+        "question": "Revise developer-decision-001's editable-field maxima to the authoritative storage widths without expanding storage",
+        "answer": "Final request limits: licensePlate max 10 mapped to RGN_NO VARCHAR(10); provinceCode max 5 mapped to RGN_PRV_CD VARCHAR(5); customerGroupCode max 15 mapped to CUST_OWN_CD VARCHAR(15); subCategoryCode max 2 mapped to VEH_TYP VARCHAR(2). DR ERR0002 License Plate max is corrected from 5 to 10. The subCategoryCode request transmits enum code, not label."
+      },
+      {
+        "id": "developer-decision-006",
+        "question": "What are the exact response property names for the Province and Sub-Category option value and display label? The sources identify tb_m_crm_province.PRV_CD/PRV_DESC and VEH_TYP/Vehicle Category Description, but no JSON response schema for API_WCRM030104_003 or _005; these names are needed to bind dropdown labels and submitted codes.",
+        "answer": "API_WCRM030104_003 returns root array provinces with camelCase service properties provinceCode and provinceName. API_WCRM030104_004 returns root array customerGroups with customerGroupCode and customerGroupName. API_WCRM030104_005 returns root array subCategories with subCategoryCode and subCategoryName. These are service properties; DB column names are not exposed. The API_WCRM030104_005 request transmits the subCategoryCode enum code, not the label."
+      }
+    ]
+  },
+  "agreement": {
+    "at": "2026-11-30T08:47:33.305Z",
+    "notes": null
+  },
+  "previousAgreement": {
+    "at": "2026-11-30T08:38:05.210Z",
+    "notes": null,
+    "reopenedAt": "2026-11-30T08:38:22.439Z",
+    "reopenReason": "Blocking scope gap remains: the referenced active components CMP_WCRM030104_001..058 and their labels, section placements, aliases/mappings, moved attributes, and exclusions are not present in the fetched Item_Desc or existing grill; they must be supplied or pointed to in a traceable source before treating scope as agreed."
+  }
+}

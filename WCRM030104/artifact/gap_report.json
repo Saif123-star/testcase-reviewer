@@ -1,0 +1,343 @@
+{
+  "function_key": "WCRM030104",
+  "dr_title": "[WCRM030104] Vehicle Information Section",
+  "overall_assessment": "Reviewed all 47 testcase rows in the WCRM030104_TestCases sheet. Core access, retrieval, editing, validation, save, exit, and section-group behavior has substantial coverage, but several outcomes remain incomplete or unresolved, including TCFR+ non-enrollment, one Sales field, optional Sales data, per-section toggles, agreed length limits, and exact save payload mapping. Four Info/Low records identify unsupported testcase assumptions rather than new requirements.",
+  "summary": {
+    "requirements_reviewed": 23,
+    "requirements_covered": 15,
+    "gap_count": 10,
+    "testcase_count": 47
+  },
+  "coverage": [
+    {
+      "requirement": "Role-based access to Vehicle Detail",
+      "source": "grill.md > Access; page.md > Access Control / Validation Rules; API_Details (2) (1).xlsx > Error_Responses rows 2-4",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_001",
+        "TC_WCRM030104_002",
+        "TC_WCRM030104_039"
+      ]
+    },
+    {
+      "requirement": "Modal title, selected-vehicle context, plate/province and conditional KINTO indicator",
+      "source": "grill.md > Screen modes; page.md > On-Load Operation > Default Data; UX-001 image image-20261104-124208.png (header); developer-decision-003",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_003",
+        "TC_WCRM030104_004"
+      ]
+    },
+    {
+      "requirement": "Five sections initially collapsed and available popup actions",
+      "source": "grill.md > Conflict CONFLICT-003 resolution; page.md > Screen Mode / Vehicle Detail Screen; UX-001 image image-20261104-124208.png",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_005"
+      ]
+    },
+    {
+      "requirement": "Retrieve selected vehicle data and display section fields",
+      "source": "grill.md > Objective and developer-decision-002; API_Details (2) (1).xlsx > API_EndPoints row 2, Response_Body rows 2-55; page.md > On-Load Operation",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_006",
+        "TC_WCRM030104_009",
+        "TC_WCRM030104_010",
+        "TC_WCRM030104_011",
+        "TC_WCRM030104_012"
+      ]
+    },
+    {
+      "requirement": "Only License Plate, Province, Customer Group and Sub-Category are editable; other information is read-only",
+      "source": "grill.md > Conflict CONFLICT-002 resolution and developer-decision-003; page.md > Vehicle Information fields / On-Load Operation",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_009",
+        "TC_WCRM030104_039"
+      ]
+    },
+    {
+      "requirement": "TCFR+ enrolled display and Service Interval & Rewards popup",
+      "source": "grill.md > developer-decision-003; page.md > TCFR+ Information; UX-001 image image-20261104-124208.png",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_010",
+        "TC_WCRM030104_044"
+      ]
+    },
+    {
+      "requirement": "When not enrolled, participation status indicates non-participation; membership details only when enrollment exists",
+      "source": "grill.md > Post-Submit Validations > Business Rule Validation; page.md > TCFR+ Information > Business Rules",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_010",
+        "TC_WCRM030104_012"
+      ]
+    },
+    {
+      "requirement": "Sales Information fields include Alive X Member Code",
+      "source": "grill.md > developer-decision-003 > Sales Information; API_Details (2) (1).xlsx > Response_Body row 37; UX-001 image image-20261104-124208.png > Sales Information",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_011"
+      ]
+    },
+    {
+      "requirement": "Used Car and Insurance Information display-only details",
+      "source": "grill.md > developer-decision-003; page.md > Used Car Information / Insurance Information; API_Details (2) (1).xlsx > Response_Body rows 41-55",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_011"
+      ]
+    },
+    {
+      "requirement": "Unavailable optional section data displays blank values without blocking available data",
+      "source": "grill.md > Post-Submit Validations > Referential Integrity Checks; page.md > On-Load Operation > Common On-Load Details and Sales/Used Car/Insurance Business Rules",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_012"
+      ]
+    },
+    {
+      "requirement": "Expand All / Hide All controls all five sections",
+      "source": "grill.md > Actions / buttons / events and Conflict CONFLICT-003 resolution; Item_Desc.xlsx > ui-events row 12; page.md > Expand All / Hide All Operation",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_013"
+      ]
+    },
+    {
+      "requirement": "Each of the five section arrows independently toggles its own section",
+      "source": "grill.md > Conflict CONFLICT-003 resolution; Item_Desc.xlsx > ui-events rows 7-11; page.md > Vehicle Detail Screen",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_014"
+      ]
+    },
+    {
+      "requirement": "Documented UI tooltips",
+      "source": "Item_Desc.xlsx > ui-components ToolTip column, CMP_WCRM030104_001, _002, _050, _051, _058",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_015"
+      ]
+    },
+    {
+      "requirement": "Province/Customer Group choices and dependent Sub-Category choices; changing group reloads and clears invalid prior selection",
+      "source": "grill.md > developer-decision-002/-004/-006; API_Details (2) (1).xlsx > Combo_API_Definition rows 2-4; Item_Desc.xlsx > ui-events rows 4-6",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_007",
+        "TC_WCRM030104_016"
+      ]
+    },
+    {
+      "requirement": "Required License Plate and Province validation on save",
+      "source": "grill.md > Validation rules; page.md > Vehicle Information Business Rules; Item_Desc.xlsx > ui-events rows 13-14",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_017",
+        "TC_WCRM030104_018"
+      ]
+    },
+    {
+      "requirement": "License Plate maximum length is 10 characters",
+      "source": "grill.md > developer-decision-005; Validation rules (License Plate maximum corrected from 5 to 10)",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_019"
+      ]
+    },
+    {
+      "requirement": "Final maximum input lengths: License Plate 10, Province 5, Customer Group 15, Sub-Category 2",
+      "source": "grill.md > developer-decision-005",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_019"
+      ]
+    },
+    {
+      "requirement": "License Plate permitted character format",
+      "source": "grill.md > developer-decision-001 (format pattern); Item_Desc.xlsx > ui-events row 13",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_020"
+      ]
+    },
+    {
+      "requirement": "No-change save warning and no request submission",
+      "source": "grill.md > Validation rules; page.md > Save Vehicle Information Operation",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_021"
+      ]
+    },
+    {
+      "requirement": "Save request updates editable values, confirms success, refreshes vehicle data and clears dirty state",
+      "source": "grill.md > developer-decision-001/-005; page.md > Save Vehicle Information Operation; Item_Desc.xlsx > ui-events rows 17-18",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM030104_022",
+        "TC_WCRM030104_034",
+        "TC_WCRM030104_036",
+        "TC_WCRM030104_043",
+        "TC_WCRM030104_047",
+        "TC_WCRM030104_048"
+      ]
+    },
+    {
+      "requirement": "Save failure displays applicable error, preserves edits and allows retry",
+      "source": "grill.md > Validation rules; page.md > Save Vehicle Information Operation; Item_Desc.xlsx > ui-events row 19",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_023"
+      ]
+    },
+    {
+      "requirement": "Close/Cancel without changes returns to Customer View; unsaved changes prompt before discard",
+      "source": "grill.md > Validation rules; page.md > Action Buttons / Exit Operation; Item_Desc.xlsx > ui-events rows 20-21",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_025",
+        "TC_WCRM030104_026"
+      ]
+    },
+    {
+      "requirement": "Vehicle detail popup is opened for the selected vehicle from Customer View and returns to Customer View on exit",
+      "source": "grill.md > Pre-condition / Post-condition; page.md > Screen Flow / Exit Operation",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM030104_001",
+        "TC_WCRM030104_025",
+        "TC_WCRM030104_036"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "Coverage does not verify the specified non-participation status when TCFR+ enrollment is absent; the existing TCFR+ case uses an enrolled vehicle, while the no-record case only expects blank section values.",
+      "requirement_evidence": "grill.md > Post-Submit Validations > Business Rule Validation: non-enrolled vehicles must indicate non-participation and membership information is displayed only when enrollment is available; page.md > TCFR+ Information Business Rules.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases: TC_WCRM030104_010 tests enrolled/active TCFR+ only; TC_WCRM030104_012 expects blank values for absent TCFR+ data but does not assert a non-participation status. No case explicitly verifies the non-enrolled status.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_010",
+        "TC_WCRM030104_012"
+      ],
+      "recommendation": "Add explicit expected-result coverage for the agreed non-enrollment status and the visibility of enrollment-only information."
+    },
+    {
+      "id": "GAP-002",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "The Sales Information field Alive X Member Code is in current scope but is omitted from the test that purports to inspect all Sales Information fields.",
+      "requirement_evidence": "grill.md > developer-decision-003 > Sales Information lists Alive X Member Code; API_Details (2) (1).xlsx > Response_Body row 37; UX-001 image image-20261104-124208.png shows Alive X Member Code in Sales Information.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_011 lists nine Sales Information fields and asserts all nine, but its list omits Alive X Member Code. No other case verifies that field.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_011"
+      ],
+      "recommendation": "Include verification of Alive X Member Code display and read-only state within Sales Information coverage."
+    },
+    {
+      "id": "GAP-003",
+      "severity": "Low",
+      "category": "Functional",
+      "description": "Blank-value behavior for unavailable Sales Information is not covered; the optional-data test excludes the Sales Information section.",
+      "requirement_evidence": "page.md > Sales Information > Business Rules: blank values shall be displayed when sales information is not available; grill.md > developer-decision-002 describes retrieval of section data.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_012 covers missing TCFR+, Used Car, and Insurance data only. No matching case checks missing Sales Information data.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_012"
+      ],
+      "recommendation": "Extend optional-section blank-value coverage to Sales Information while confirming other available sections remain reviewable."
+    },
+    {
+      "id": "GAP-004",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "Independent arrow behavior is only tested for Vehicle Information; the four other section arrows are not independently exercised or verified to leave peer sections unchanged.",
+      "requirement_evidence": "grill.md > Conflict CONFLICT-003 resolution requires an individual arrow for each of the five sections; Item_Desc.xlsx > ui-events rows 7-11 define separate toggles for Vehicle, TCFR+, Sales, Used Car, and Insurance.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_014 exercises only the Vehicle Information arrow and observes the other sections remaining collapsed. No matching cases cover the TCFR+, Sales, Used Car, or Insurance arrows.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_014"
+      ],
+      "recommendation": "Verify each remaining section arrow toggles only its associated section, including the state of the other sections."
+    },
+    {
+      "id": "GAP-005",
+      "severity": "Medium",
+      "category": "Validation",
+      "description": "Boundary validation for Province, Customer Group, and Sub-Category lengths is absent; the only length-boundary case is for License Plate.",
+      "requirement_evidence": "grill.md > developer-decision-005 specifies validation/API maxima of Province 5, Customer Group 15, and Sub-Category 2 characters (along with License Plate 10).",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_019 covers License Plate length only. No matching case was found for the Province, Customer Group, or Sub-Category maximums.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_019"
+      ],
+      "recommendation": "Add boundary assertions for the stated maxima and immediate over-limit values for each of these three editable fields."
+    },
+    {
+      "id": "GAP-006",
+      "severity": "Medium",
+      "category": "Validation",
+      "description": "The License Plate boundary case remains unresolved after the agreed maximum was set to 10; it does not provide a single observable expected outcome for 6, 10, or 11 characters and allows either rejection or truncation above the maximum.",
+      "requirement_evidence": "grill.md > developer-decision-005: License Plate maximum is 10 characters; the prior 5-character rule is corrected.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_019 marks outcomes for 6 and 10 characters 'TO BE CONFIRMED' and permits either an error or truncation for an 11-character value.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_019"
+      ],
+      "recommendation": "Align the boundary expectations with the agreed 10-character maximum and make pass/fail behavior explicit at the boundary and above it."
+    },
+    {
+      "id": "GAP-007",
+      "severity": "Medium",
+      "category": "API/Functional",
+      "description": "Save coverage does not explicitly assert the submitted payload maps all four editable fields to their agreed request properties and sends the Sub-Category enum code rather than its display label.",
+      "requirement_evidence": "grill.md > developer-decision-001/-005 defines PUT API_WCRM030104_002 mappings and limits; developer-decision-005/-006 explicitly states subCategoryCode transmits the enum code, not the label.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_022 asserts a PUT with 'updated attributes' but does not specify or verify the payload mapping. TC_WCRM030104_047/048 assert update outcomes, not the serialized request values. No matching case was found for exact payload mapping.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_022",
+        "TC_WCRM030104_047",
+        "TC_WCRM030104_048"
+      ],
+      "recommendation": "Assert the request field names and values for License Plate, Province, Customer Group, and Sub-Category, including the Sub-Category code value."
+    },
+    {
+      "id": "GAP-008",
+      "severity": "Low",
+      "category": "Test Assumption",
+      "description": "Two calculation cases assert formulas that are not established in the agreed requirements. The read API provides Vehicle Age and Average Mileage per Day values, but the source does not define the calculation inputs/formula asserted by these cases.",
+      "requirement_evidence": "grill.md > Fields / developer-decision-003 defines these as displayed vehicle fields; API_Details (2) (1).xlsx > Response_Body rows 14 and 18 supplies vehicleAge and averageMileagePerDay, without calculation formulas.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases: TC_WCRM030104_041 derives Vehicle Age from Registration Date/current date; TC_WCRM030104_042 derives Average Mileage per Day from mileage and delivery date. Those formulas are not supported by a matching requirement locator.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_041",
+        "TC_WCRM030104_042"
+      ],
+      "recommendation": "Keep these formula assertions out of requirement-based pass/fail coverage unless the calculation rules are confirmed; verify display of the sourced values meanwhile."
+    },
+    {
+      "id": "GAP-009",
+      "severity": "Info",
+      "category": "Test Assumption",
+      "description": "The test assumes access to a vehicle belonging to another dealer/branch must be denied, a restriction not stated by the agreed access-control requirements.",
+      "requirement_evidence": "grill.md > Access lists screen access by role; page.md > Access Control describes role assignment and the TMT dealer/branch context, but no cross-dealer vehicle-denial rule is stated.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_040 expects denial for a D001/B001 user accessing a D002 vehicle. No matching requirement was found for this boundary.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_040"
+      ],
+      "recommendation": "Treat the cross-dealer denial expectation as an unconfirmed test assumption until a source requirement defines that access boundary."
+    },
+    {
+      "id": "GAP-010",
+      "severity": "Info",
+      "category": "Test Assumption",
+      "description": "The test expects the response to echo X-Correlation-Id, but source evidence defines the request header for tracing and does not require response-header propagation.",
+      "requirement_evidence": "API_Details (2) (1).xlsx > Request_Header row 5 describes optional X-Correlation-Id as a request identifier for tracing; no response-header behavior is specified in the agreed grill or API workbook.",
+      "testcase_evidence": "Sheet WCRM030104_TestCases, TC_WCRM030104_032 expects the response header to match the request header. No matching response requirement was found.",
+      "affected_testcase_ids": [
+        "TC_WCRM030104_032"
+      ],
+      "recommendation": "Retain response-header propagation as an optional technical check only if separately confirmed; do not treat it as required coverage."
+    }
+  ]
+}

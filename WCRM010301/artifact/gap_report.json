@@ -1,0 +1,386 @@
+{
+  "function_key": "WCRM010301",
+  "dr_title": "[WCRM010301] TMT Activity Maintenance - PM",
+  "overall_assessment": "Reviewed all 43 testcase rows across the workbook sheets against the agreed grill, page, three referenced workbooks, and four fetched images. Core PM setup flows have coverage, but material defects remain in dealer access, initial inspection controls, Appointment Confirmation/Activity Day behavior, and several unsupported testcase assertions. Image review found application screenshots but no Figma/mockup specification; no UX Design-specific conformance can be validated.",
+  "summary": {
+    "requirements_reviewed": 21,
+    "requirements_covered": 8,
+    "gap_count": 12,
+    "testcase_count": 43
+  },
+  "coverage": [
+    {
+      "requirement": "TMT role can access the PM Activity Maintenance screen",
+      "source": "grill.md > Access; page.md > Access Control",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_001"
+      ]
+    },
+    {
+      "requirement": "Dealer Admin, Dealer User (Staff), and Dealer Manager screen access is allowed per role matrix",
+      "source": "grill.md > Access; page.md > Access Control table (DLR roles = Y)",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_002",
+        "TC_WCRM010301_003"
+      ]
+    },
+    {
+      "requirement": "Initial-mode Service & Repair controls: existing code/description disabled, Mandatory editable, Add/Delete enabled subject to permissions",
+      "source": "grill.md > Screen modes > Initial Mode; grill.md > CONFLICT-004 resolution; page.md > Screen Mode and On-Load Enable/Disable",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_004",
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_033"
+      ]
+    },
+    {
+      "requirement": "Inspection item add/update/delete status, mandatory flag, and row ordering",
+      "source": "grill.md > Actions; page.md > Add Operation, Update Record, Delete Operation, Save Operation; Item_Desc.xlsx > UI_Components rows 11-17",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_007",
+        "TC_WCRM010301_008",
+        "TC_WCRM010301_036"
+      ]
+    },
+    {
+      "requirement": "Inspection code is required; duplicate inspection codes and zero active inspection rows are blocked",
+      "source": "page.md > Validation Rules (Logging Message), ERR0001/ERR0005/ERR0041; API_Details.xlsx > Error_Responses PM_INS_001..003",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_012"
+      ]
+    },
+    {
+      "requirement": "Selecting an inspection code auto-populates its description, read-only",
+      "source": "Item_Desc.xlsx > UI_Components CMP-WCRM010301-013, row 14; UI_Events EVT_WCRM010301_05; page.md > Add Operation",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_034",
+        "TC_WCRM010301_035"
+      ]
+    },
+    {
+      "requirement": "Contact Process dropdown offers Service Follow-up and Appointment Confirmation; PM defaults to Service Follow-up",
+      "source": "grill.md > CONFLICT-003 resolution; Item_Desc.xlsx > UI_Components CMP-WCRM010301-017, row 18; page.md > Common On-Load Details",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_005",
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_014"
+      ]
+    },
+    {
+      "requirement": "TMT channel dropdown offers Email and SMS; LINE and T-Connect are managed in CareCenter",
+      "source": "grill.md > CONFLICT-001 resolution; page.md > On-Load Operation > Default Data",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_005",
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_014",
+        "TC_WCRM010301_037"
+      ]
+    },
+    {
+      "requirement": "Contact Channel rows support add/update/delete; require Contact Process, Channel and Activity Day; duplicate Contact Process + Channel is rejected",
+      "source": "page.md > Validation Rules (Logging Message), ERR0001/ERR0005; page.md > Add/Update/Delete/Save Operation; Item_Desc.xlsx > UI_Components rows 18-22",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_011",
+        "TC_WCRM010301_013",
+        "TC_WCRM010301_014"
+      ]
+    },
+    {
+      "requirement": "Activity Day accepts numeric values in the agreed -30..30 range excluding 0; Service Follow-up uses negative days",
+      "source": "grill.md > CONFLICT-002 resolution; page.md > Validations (Frontend Check), Submit Validations, ERR0006/ERR0020/ERR0039",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_013",
+        "TC_WCRM010301_015",
+        "TC_WCRM010301_038"
+      ]
+    },
+    {
+      "requirement": "Appointment Confirmation uses positive Activity Day values from 1 to 30",
+      "source": "grill.md > CONFLICT-002 and CONFLICT-003 resolutions; Item_Desc.xlsx > UI_Components CMP-WCRM010301-019, row 20",
+      "status": "missing",
+      "testcase_ids": []
+    },
+    {
+      "requirement": "Save confirmation, no-change warning, and success outcome",
+      "source": "page.md > Validation Rules (Logging Message), WRN0001/WRN0003/INF0001; page.md > On Successful Operations; API_Details.xlsx > API-WCRM010301-002 response",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_007",
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_019",
+        "TC_WCRM010301_037"
+      ]
+    },
+    {
+      "requirement": "Cannot delete an inspection code currently used in Dealer Activity Setup (ERR0039)",
+      "source": "page.md > Validation Rules (Logging Message), Common Message 18; grill.md > Validation rules",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_008"
+      ]
+    },
+    {
+      "requirement": "Unsaved changes prompt on navigation away or Activity Type change (WRN0004)",
+      "source": "page.md > Validation Rules (Logging Message), Common Message 1; Item_Desc.xlsx > UI_Components CMP-WCRM010301-001 behavior",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_020"
+      ]
+    },
+    {
+      "requirement": "Load distinguishes multiple configurations (ERR0037) and no configured activity (ERRD0030138)",
+      "source": "page.md > Screen Specific Errors rows 1-2; grill.md > Validation rules",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_025"
+      ]
+    },
+    {
+      "requirement": "Saved mandatory/item/deletion configuration is available to Dealer; mandatory items must be included",
+      "source": "page.md > Post-condition; grill.md > Post-condition",
+      "status": "covered",
+      "testcase_ids": [
+        "TC_WCRM010301_027",
+        "TC_WCRM010301_028",
+        "TC_WCRM010301_029"
+      ]
+    },
+    {
+      "requirement": "Saved setup is used for call plan generation and customer follow-up",
+      "source": "page.md > Objective and Post-condition; grill.md > Post-condition",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_030"
+      ]
+    },
+    {
+      "requirement": "Set Template controls and SMS/Email template maintenance are excluded from this function",
+      "source": "grill.md > CONFLICT-006 resolution; page.md > Set Template Operation is source text explicitly excluded by agreed resolution",
+      "status": "not_testable",
+      "testcase_ids": [
+        "TC_WCRM010301_016",
+        "TC_WCRM010301_017",
+        "TC_WCRM010301_018",
+        "TC_WCRM010301_023",
+        "TC_WCRM010301_039",
+        "TC_WCRM010301_040",
+        "TC_WCRM010301_041",
+        "TC_WCRM010301_042"
+      ]
+    },
+    {
+      "requirement": "Figma-specific visual conformance",
+      "source": "grill.md > Screens to build (UX Design only) and Missing from attachments; page.md > UX Design link; image folder visually inspected",
+      "status": "not_testable",
+      "testcase_ids": [
+        "TC_WCRM010301_004",
+        "TC_WCRM010301_005"
+      ]
+    },
+    {
+      "requirement": "Deletion action records DEL status; configuration save applies ADD/UPD/DEL changes",
+      "source": "page.md > Delete Operation and Save Operation; Item_Desc.xlsx > UI_Components CMP-WCRM010301-015, row 16; API_Details.xlsx > API-WCRM010301-002/003/004",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_008",
+        "TC_WCRM010301_011",
+        "TC_WCRM010301_032",
+        "TC_WCRM010301_043"
+      ]
+    },
+    {
+      "requirement": "API success response status and response contract are observable and consistent",
+      "source": "page.md > On Successful Operations (HTTP 201); API_Details.xlsx > API-WCRM010301-002 Response_Body (200)",
+      "status": "partial",
+      "testcase_ids": [
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_007",
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_019",
+        "TC_WCRM010301_037"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "severity": "High",
+      "category": "Functional",
+      "description": "TC_WCRM010301_002 defines DLR-Admin, DLR-User, and DLR-Manager as restricted and expects 403, contradicting the agreed access matrix that grants all three roles access. The test therefore rejects a required allowed-access path; DLRHO is not listed in the role matrix.",
+      "requirement_evidence": "grill.md > Access; page.md > Access Control table lists TMT, DLR - Admin, DLR - User (Staff), and DLR-Manager as Y; page.md note explains role assignment controls access.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_002 expects hidden menu and 403/401 for all listed dealer roles; TC_WCRM010301_003 only verifies generic role mapping.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_002",
+        "TC_WCRM010301_003"
+      ],
+      "recommendation": "Correct the access assertions to exercise the permitted dealer roles from the agreed access matrix; keep unlisted role behavior unasserted unless supported by requirements."
+    },
+    {
+      "id": "GAP-002",
+      "severity": "High",
+      "category": "Functional",
+      "description": "The initial-mode testcase asserts that Inspection Code, Mandatory, Add Row, and Delete are disabled. The agreed resolution instead enables Add/Delete (permission-dependent) and Mandatory for existing rows; only existing Repair/Inspection Code and Description remain disabled. This conflicts in both TC004 and TC033.",
+      "requirement_evidence": "grill.md > Screen modes > Initial Mode and CONFLICT-004 resolution; page.md > On-Load Enable/Disable (inspection fields enabled; Add/Delete enabled based on permissions); Item_Desc.xlsx > UI_Components CMP-WCRM010301-014/015/016.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_004 expected result 3-4 and TC_WCRM010301_033 expected result 3-5 assert all these controls are disabled. TC006 also introduces an unsupported switch to Add Mode.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_004",
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_033"
+      ],
+      "recommendation": "Align initial-state assertions with the explicit CONFLICT-004 resolution and test the enabled existing-row Mandatory control separately from a newly added code dropdown."
+    },
+    {
+      "id": "GAP-003",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "There is no testcase that selects Appointment Confirmation or verifies its positive Activity Day rule. TC005 instead expects the Contact Process dropdown to contain only Service Follow-up, while the agreed dropdown includes Appointment Confirmation too.",
+      "requirement_evidence": "grill.md > CONFLICT-003 resolution states both process values are offered; grill.md > CONFLICT-002 resolution and Item_Desc.xlsx > UI_Components CMP-WCRM010301-017/019 specify Appointment Confirmation and positive Activity Day 1..30.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_005 expected result 3 asserts only Service Follow-up; contact setup cases TC009, TC010, TC014, and TC037 use Service Follow-up only. No matching Appointment Confirmation case exists.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_005"
+      ],
+      "recommendation": "Add coverage for the second supported Contact Process option and its agreed positive Activity Day values; do not assume further process behavior."
+    },
+    {
+      "id": "GAP-004",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "TC038 expects Activity Day 0 to be valid and saved, which directly contradicts the agreed rule that zero is excluded. Its alternative expectations for plus signs, leading zeros, and whitespace normalization are not defined by the requirements and therefore have no reliable expected result.",
+      "requirement_evidence": "grill.md > CONFLICT-002 resolution: range -30 to 30 excluding 0, with sign associated to process; page.md > Validations (Frontend Check) and ERR0006/ERR0020/ERR0039.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_038 expected result 1 treats 0 as valid; expected results 2-4 accept either of multiple unspecified normalization/rejection outcomes.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_038"
+      ],
+      "recommendation": "Use the agreed exclusion of zero as the oracle and keep special-character normalization assertions limited to outcomes specified by the source."
+    },
+    {
+      "id": "GAP-005",
+      "severity": "Medium",
+      "category": "Scope",
+      "description": "Multiple cases test Set Template modals, persistence, previews, character limits, and template-required save blocking even though the agreed resolution excludes Set Template and template maintenance from WCRM010301. These assertions are unsupported for this function.",
+      "requirement_evidence": "grill.md > CONFLICT-006 resolution states Set Template is OUT OF SCOPE and centrally managed; page.md > Set Template Operation and ERR0024 are the conflicting source text explicitly excluded by the agreed resolution.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_016-018 and TC_WCRM010301_039-042 assert template UI and behavior; TC023 includes template-field security expectations.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_016",
+        "TC_WCRM010301_017",
+        "TC_WCRM010301_018",
+        "TC_WCRM010301_023",
+        "TC_WCRM010301_039",
+        "TC_WCRM010301_040",
+        "TC_WCRM010301_041",
+        "TC_WCRM010301_042"
+      ],
+      "recommendation": "Remove template behavior from the WCRM010301 coverage scope; retain only requirements accepted in the agreed grill."
+    },
+    {
+      "id": "GAP-006",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "TC035 asserts hard-coded descriptions for codes 10000 and 20000 that do not match the visible referenced screen example, and the Item_Desc requirement only promises description mapping from the selected code. The exact values in the testcase are unsupported and risk a false failure/pass.",
+      "requirement_evidence": "Item_Desc.xlsx > UI_Components CMP-WCRM010301-013 requires auto-populated, non-editable mapped description; image `Periodic Maintenance - TMT-20260831-144226.png` visibly shows code 10,000 as `10,000 km Service / 6 Month` and code 20,000 as `20,000 km Service / 12 Month`.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_035 expected results 3 and 5 assert `General Inspection` for 10000 and `Engine Oil & Filter Check` for 20000.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_035"
+      ],
+      "recommendation": "Verify description expectations against an authoritative Inspection Master record; assert mapped/read-only behavior without unsupported hard-coded mappings."
+    },
+    {
+      "id": "GAP-007",
+      "severity": "Low",
+      "category": "Functional",
+      "description": "The no-configuration load case checks the wrong message identifier: the requirement identifies ERRD0030138, not ERR0038. The no-configuration behavior is represented, but the stated expected result cannot pass against the documented ID.",
+      "requirement_evidence": "page.md > Screen Specific Errors row 2: Message Id ERRD0030138, `No activity configured yet for specified Activity Type in TMT.`; grill.md > Validation rules repeats this identifier.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_025 expected result 4 uses ERR0038. The same case covers the multiple-record ERR0037 path.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_025"
+      ],
+      "recommendation": "Use the exact documented message identifier and retain the no-configuration assertion."
+    },
+    {
+      "id": "GAP-008",
+      "severity": "Medium",
+      "category": "Functional",
+      "description": "TC032 expects deleting a newly added row to remove it immediately with no DEL status or backend save. The documented delete action marks a selected row DEL and the save operation processes DEL; immediate-removal behavior for unsaved rows is not specified.",
+      "requirement_evidence": "page.md > Delete Operation and Save Operation; Item_Desc.xlsx > UI_Components CMP-WCRM010301-015 (row action marks record DEL); API_Details.xlsx > API-WCRM010301-002/003 status values ADD, UPD, DEL.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_032 expected results 3 and 6 demand immediate removal and no DEL/backend operation for staged ADD rows.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_032"
+      ],
+      "recommendation": "Avoid asserting a staged-row deletion implementation that the sources do not define; keep the documented DEL/save behavior as the requirement oracle."
+    },
+    {
+      "id": "GAP-009",
+      "severity": "Low",
+      "category": "Functional",
+      "description": "TC034 asserts that an empty inspection grid automatically creates a focused ADD row on load, but no such on-load behavior appears in the agreed requirements. The documented ADD row behavior occurs when the user invokes Add Row.",
+      "requirement_evidence": "grill.md > Screen modes and Actions; page.md > On-Load Operation and Add Operation; Item_Desc.xlsx > UI_Components CMP-WCRM010301-016 describes adding a row when the Add Row action is used.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_034 expected result 2 attributes the auto-generated row to review comment 1675198471; no matching requirement or source locator for that comment is present.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_034"
+      ],
+      "recommendation": "Do not assert automatic row creation on load unless it is confirmed in an agreed requirement source."
+    },
+    {
+      "id": "GAP-010",
+      "severity": "Low",
+      "category": "Testability",
+      "description": "TC004 and TC005 require conformance to Figma specifications, but no UX Design mockup or accessible screen design specification is included in the agreed grill. The downloaded images were visually inspected: the full PM screen and embedded navigation/screen capture are reference screenshots, while the Microsoft sign-in and apps-portal images are unrelated; none establishes Figma-specific styling requirements.",
+      "requirement_evidence": "grill.md > Screens to build (UX Design only) states no screen mockup under UX Design; grill.md > Missing from attachments lists the UX Design screen image; `image (3).png` and `Periodic Maintenance - TMT-20260831-144226.png` visually show the application, not a Figma design specification.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_004 step/expected result 8 and TC_WCRM010301_005 expected result 8 require Figma alignment/tooltips.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_004",
+        "TC_WCRM010301_005"
+      ],
+      "recommendation": "Limit visual assertions to observable controls and labels supported by the screenshots; do not claim Figma conformity without the design reference."
+    },
+    {
+      "id": "GAP-011",
+      "severity": "Low",
+      "category": "Functional",
+      "description": "TC030 asserts exact SMS D-3 and Email D-7 scheduling and template rendering. The source requires saved configuration to be available for call-plan generation and customer follow-up, but defines no fixed D-3/D-7 schedule or template content in scope.",
+      "requirement_evidence": "page.md > Objective and Post-condition; grill.md > Post-condition and CONFLICT-006 resolution; Item_Desc.xlsx > UI_Components CMP-WCRM010301-019 defines Activity Day as configured timing without fixed channel-day examples.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_030 expected results 4-5 assert D-3 SMS, D-7 Email, and TMT template text.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_030"
+      ],
+      "recommendation": "Verify the supported downstream use of saved configuration without asserting schedule values or template behavior not specified for this function."
+    },
+    {
+      "id": "GAP-012",
+      "severity": "Low",
+      "category": "Testability",
+      "description": "Save-success expected HTTP statuses are inconsistent across the testcase suite, and the source materials themselves differ: the DR says HTTP 201 while the API response-body sheet lists 200 for API-WCRM010301-002. Some testcase phrases also say `200 Created`. The exact response-code oracle is therefore not testable as currently stated.",
+      "requirement_evidence": "page.md > On Successful Operations says HTTP 201 (Created); API_Details.xlsx > Response_Body for API-WCRM010301-002 lists HTTP_Status_Code 200.",
+      "testcase_evidence": "WCRM010301_TestCases: TC_WCRM010301_006 expects `HTTP 200 Created`; TC007 permits HTTP 200/201; TC009 and TC019/037 expect 201; TC010 expects 200.",
+      "affected_testcase_ids": [
+        "TC_WCRM010301_006",
+        "TC_WCRM010301_007",
+        "TC_WCRM010301_009",
+        "TC_WCRM010301_010",
+        "TC_WCRM010301_019",
+        "TC_WCRM010301_037"
+      ],
+      "recommendation": "Resolve the exact save-success status code in the source contract before treating the status assertion as a pass/fail oracle; preserve validation of the documented success message."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testcase-reviewer"
+version = "0.1.0"
+description = "Confluence requirement and reviewed-testcase gap review workflow"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "reportlab>=4.0.0,<5",
+    "pillow>=9.0.0,<11",
+    "requests>=2.32.0",
+    "python-dotenv>=1.0.0",
+    "html2text>=2024.2.26",
+]
+
+[project.scripts]
+review-artifacts = "testcase_reviewer.review_artifacts:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

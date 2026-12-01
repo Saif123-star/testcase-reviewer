@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Testcase Gap Review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, "Segoe UI", sans-serif;
+        background: #f3f6fb;
+        color: #18243a;
+        --ink-muted: #526179;
+        --line: #dce4ef;
+        --accent: #284ebb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(160deg, #eaf0fb, transparent 400px), #f3f6fb;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .shell {
+        width: min(1140px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 32px 0 64px;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 26px clamp(22px, 5vw, 46px) 36px;
+        border: 1px solid #243b65;
+        border-radius: 22px;
+        background: linear-gradient(125deg, #131e37 25%, #1c3c6b 100%);
+        box-shadow: 0 16px 42px rgb(26 47 86 / 18%);
+        color: #fff;
+      }
+
+      .hero::before {
+        position: absolute;
+        z-index: -1;
+        top: -225px;
+        right: -80px;
+        width: 430px;
+        aspect-ratio: 1;
+        border: 1px solid rgb(187 218 255 / 28%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 42px rgb(187 218 255 / 6%), 0 0 0 94px rgb(187 218 255 / 5%);
+        content: "";
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 26px;
+        color: #e2edff;
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid #5879a7;
+        border-radius: 9px;
+        background: #28446e;
+        color: #e0efff;
+      }
+
+      .local-badge {
+        margin-left: auto;
+        padding: 6px 10px;
+        border: 1px solid #5879a7;
+        border-radius: 999px;
+        background: #233e66;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+        align-items: end;
+        gap: 24px;
+      }
+
+      .source-note {
+        padding: 15px 17px;
+        border: 1px solid #5879a7;
+        border-radius: 14px;
+        background: rgb(20 35 61 / 66%);
+      }
+
+      .source-note strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .source-note p {
+        margin: 0;
+        color: #cadbf5;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5.3vw, 50px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        max-width: 62ch;
+        margin: 12px 0 0;
+        color: #d5e1f4;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .progress {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 22px 0 18px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .progress li {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: rgb(255 255 255 / 75%);
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .progress li[aria-current="step"] {
+        border-color: #a9bced;
+        background: #e8efff;
+        color: #1d43a3;
+      }
+
+      .step-number {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+        place-items: center;
+        border-radius: 8px;
+        background: #edf1f8;
+        color: var(--ink-muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      [aria-current="step"] .step-number {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      [data-complete="true"] .step-number {
+        background: #ddf5eb;
+        color: #12634b;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 8px 26px rgb(32 58 99 / 7%);
+      }
+
+      .form-panel {
+        padding: clamp(18px, 3vw, 28px);
+      }
+
+      .section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .section-heading h2 {
+        margin: 4px 0 0;
+        font-size: clamp(21px, 3vw, 27px);
+        letter-spacing: -0.025em;
+      }
+
+      .section-description {
+        margin: 6px 0 0;
+        color: var(--ink-muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .setup-grid,
+      .evidence-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .field {
+        min-width: 0;
+        margin-bottom: 17px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      input[type="url"],
+      .answer-input,
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        border: 1px solid #c8d3e4;
+        border-radius: 9px;
+        outline: none;
+        background: #f9fbfe;
+        color: #18243a;
+      }
+
+      input[type="url"],
+      .answer-input,
+      select {
+        min-height: 46px;
+        padding: 0 13px;
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+        padding: 13px;
+        line-height: 1.55;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #66748a;
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        border-color: #6b8ada;
+        box-shadow: 0 0 0 3px rgb(64 100 204 / 16%);
+      }
+
+      input[type="file"] {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        padding: 5px;
+        border: 1px dashed #9cadca;
+        border-radius: 9px;
+        background: #f5f8fe;
+        color: var(--ink-muted);
+        font-size: 13px;
+      }
+
+      input[type="file"]::file-selector-button {
+        margin-right: 9px;
+        padding: 8px 11px;
+        border: 1px solid #c1cfe5;
+        border-radius: 6px;
+        background: #fff;
+        color: #24468b;
+        cursor: pointer;
+        font-weight: 650;
+      }
+
+      .field-hint {
+        margin: 8px 0 0;
+        color: var(--ink-muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .agent-description {
+        min-height: 18px;
+      }
+
+      .notice {
+        margin: 0;
+        color: var(--ink-muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .form-footer,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .form-footer {
+        justify-content: space-between;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      button,
+      .button-link {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: background 120ms ease, opacity 120ms ease;
+      }
+
+      :where(button, a, summary, [tabindex]):focus-visible {
+        outline: 2px solid #5b7cd2;
+        outline-offset: 2px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .secondary-button {
+        border-color: #c9d4e5;
+        background: #fff;
+        color: #27426f;
+      }
+
+      .secondary-button:hover:not(:disabled) {
+        background: #eaf1fd;
+      }
+
+      .primary-button {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .primary-button:hover:not(:disabled) {
+        background: #203d96;
+      }
+
+      .button-link {
+        white-space: nowrap;
+      }
+
+      .status {
+        margin: 0;
+        color: #284588;
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      #status:not(:empty) {
+        margin-top: 15px;
+        padding: 10px 14px;
+        border: 1px solid #ccdaf1;
+        border-radius: 10px;
+        background: #eef4ff;
+      }
+
+      #status[data-kind="error"]:not(:empty) {
+        border-color: #f2c9c4;
+        background: #fff3f1;
+      }
+
+      .status[data-kind="error"] {
+        color: #9b2828;
+      }
+
+      .question-panel,
+      .result-panel,
+      .review-panel,
+      .report-panel {
+        margin-top: 18px;
+      }
+
+      .question-panel h2 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .question-message,
+      .question-panel .field-hint {
+        white-space: pre-wrap;
+      }
+
+      #answer-status:not(:empty) {
+        margin-top: 10px;
+      }
+
+      .permission-operation {
+        max-height: 220px;
+        margin: 0 0 16px;
+        padding: 12px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f5f8fc;
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .custom-answer {
+        margin-top: 8px;
+      }
+
+      .result-panel {
+        overflow: hidden;
+      }
+
+      .result-heading,
+      .context-summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+
+      .context-summary {
+        margin-bottom: 10px;
+        color: #284588;
+        font-size: 14px;
+      }
+
+      .result-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 17px 20px;
+        border-bottom: 1px solid transparent;
+        font-size: 14px;
+      }
+
+      .result-panel[open] .result-heading {
+        border-bottom-color: var(--line);
+      }
+
+      .result-heading::after {
+        color: #466399;
+        content: "+";
+      }
+
+      .result-panel[open] .result-heading::after {
+        content: "-";
+      }
+
+      .run-state {
+        margin-left: auto;
+        color: var(--ink-muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .result-block {
+        padding: 18px 20px;
+      }
+
+      .result-block + .result-block {
+        border-top: 1px solid var(--line);
+      }
+
+      .result-block h3 {
+        margin: 0 0 10px;
+        color: var(--ink-muted);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      pre {
+        max-height: 420px;
+        margin: 0;
+        overflow: auto;
+        color: #243650;
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .badge {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #edf2ff;
+        color: #254796;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .badge-ready {
+        background: #ddf5eb;
+        color: #12634b;
+      }
+
+      .evidence-grid {
+        margin-bottom: 16px;
+        gap: 12px;
+      }
+
+      .evidence-card {
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f7f9fd;
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .evidence-grid:has(> [hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .evidence-card h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+      }
+
+      .evidence-card ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--ink-muted);
+      }
+
+      .table-region {
+        margin-bottom: 20px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .conflict-table {
+        width: 100%;
+        min-width: 820px;
+        border-collapse: collapse;
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: left;
+      }
+
+      .conflict-table :is(th, td) {
+        padding: 12px;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+
+      .conflict-table thead {
+        background: #eef3fb;
+        color: #29446f;
+      }
+
+      .conflict-table tbody th {
+        color: #244ca4;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .conflict-table tbody tr {
+        border-top: 1px solid var(--line);
+      }
+
+      .conflict-table tbody tr:nth-child(even) {
+        background: #fafcfe;
+      }
+
+      .conflict-table .table-question {
+        display: block;
+        margin-top: 4px;
+        color: #435571;
+      }
+
+      .table-previous-answer {
+        margin-top: 8px;
+        color: var(--ink-muted);
+      }
+
+      .table-previous-answer summary {
+        cursor: pointer;
+      }
+
+      .table-previous-answer div {
+        margin-top: 4px;
+        white-space: pre-wrap;
+      }
+
+      .review-answer-form textarea {
+        margin-top: 9px;
+      }
+
+      .review-answer-form .form-footer {
+        margin-top: 14px;
+      }
+
+      .pdf-preview {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #eef3fa;
+      }
+
+      .pdf-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 9px;
+        border-bottom: 1px solid var(--line);
+        background: #f9fbfe;
+      }
+
+      .pdf-toolbar button {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+
+      #pdf-page-label {
+        color: var(--ink-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #pdf-preview-message:not(:empty) {
+        padding: 12px 16px;
+      }
+
+      #pdf-page:not(:empty) {
+        max-height: 76vh;
+        padding: 14px;
+        overflow: auto;
+      }
+
+      #pdf-page canvas {
+        display: block;
+        width: min(100%, 760px);
+        height: auto;
+        margin: 0 auto;
+        border: 1px solid #d5deec;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(26 47 86 / 10%);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          width: calc(100% - 24px);
+          padding: 16px 0 40px;
+        }
+
+        .hero-layout,
+        .setup-grid,
+        .evidence-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+
+        .progress {
+          gap: 6px;
+        }
+
+        .progress li {
+          flex-direction: column;
+          gap: 4px;
+          padding: 8px 5px;
+          font-size: 11px;
+          text-align: center;
+        }
+
+        .form-footer {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .actions > :is(button, a) {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 14l2 2 4-4"/></svg>
+          </span>
+          <span>QA Workspace</span>
+          <span class="local-badge">Local runner</span>
+        </div>
+        <div class="hero-layout">
+          <div>
+            <h1>Testcase gap review</h1>
+            <p class="intro">Resolve differences between the design requirements and UI, then get a coverage report for your reviewed testcases.</p>
+          </div>
+          <aside class="source-note">
+            <strong>Evidence: DR page + UI images</strong>
+            <p>Testcase review does not download the DR's spreadsheet or document attachments.</p>
+          </aside>
+        </div>
+      </header>
+
+      <nav aria-label="Review progress">
+        <ol class="progress">
+          <li data-step="setup" aria-current="step"><span class="step-number" aria-hidden="true">01</span>Set up review</li>
+          <li data-step="review"><span class="step-number" aria-hidden="true">02</span>Resolve conflicts</li>
+          <li data-step="report"><span class="step-number" aria-hidden="true">03</span>Get the report</li>
+        </ol>
+      </nav>
+
+      <form id="agent-form" class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Review inputs</p>
+            <h2>Choose your sources</h2>
+            <p class="section-description">Provide the Confluence design requirement and the separate testcase workbook to compare.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="agent">Workflow</label>
+          <select id="agent" name="agent" required disabled>
+            <option value="">Loading workflows...</option>
+          </select>
+          <p id="agent-description" class="field-hint agent-description" aria-live="polite"></p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="field">
+            <label for="confluence-url">Confluence DR URL</label>
+            <input id="confluence-url" name="confluenceUrl" type="url"
+              placeholder="https://your-site.atlassian.net/wiki/spaces/..." autocomplete="url" required>
+          </div>
+
+          <div class="field">
+            <label for="workbook">Reviewed testcase workbook (.xlsx)</label>
+            <input id="workbook" name="workbook" type="file" accept=".xlsx" aria-describedby="workbook-hint" required>
+            <p id="workbook-hint" class="field-hint">Up to 10 MiB. The temporary upload is removed when the run ends.</p>
+          </div>
+        </div>
+
+        <details class="field">
+          <summary class="context-summary">Additional instructions (optional)</summary>
+          <textarea id="additional-context" name="additionalContext" maxlength="8000"
+            aria-label="Additional instructions" placeholder="Add context for this run..."></textarea>
+        </details>
+
+        <div class="form-footer">
+          <p class="notice">Ctrl + Enter to start</p>
+          <div class="actions">
+            <button id="clear-button" class="secondary-button" type="button">Clear inputs</button>
+            <button id="submit-button" class="primary-button" type="submit" disabled>Start review</button>
+            <button id="cancel-button" class="secondary-button" type="button" hidden>Cancel run</button>
+          </div>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <form id="question-panel" class="panel form-panel question-panel" aria-labelledby="question-title" hidden>
+        <h2 id="question-title">Questions from Copilot</h2>
+        <p id="question-message" class="question-message"></p>
+        <pre id="permission-operation" class="permission-operation" hidden></pre>
+        <div id="question-fields"></div>
+        <div id="question-actions" class="actions">
+          <button id="decline-button" class="secondary-button" type="button">Skip questions</button>
+          <button id="answer-button" class="primary-button" type="submit">Send answers</button>
+        </div>
+        <div id="permission-options" class="actions" hidden></div>
+        <p id="answer-status" class="status" role="status"></p>
+      </form>
+
+      <section id="review-panel" class="panel form-panel review-panel" aria-labelledby="review-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Requirements check</p>
+            <h2 id="review-title" tabindex="-1">Conflicts and decisions</h2>
+            <p id="review-description" class="section-description">Compare the evidence and resolve any decisions that affect testcase coverage.</p>
+          </div>
+          <span id="review-count" class="badge"></span>
+        </div>
+        <div id="review-evidence" class="evidence-grid">
+          <div id="journeys-card" class="evidence-card">
+            <h3>Confirmed journeys</h3>
+            <ul id="journeys"></ul>
+          </div>
+          <div id="limits-card" class="evidence-card">
+            <h3>Evidence limits</h3>
+            <ul id="evidence-limits"></ul>
+          </div>
+        </div>
+        <div id="conflict-table-region" class="table-region" role="region" aria-label="Conflicts and decisions table" tabindex="0">
+          <table class="conflict-table">
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Topic and question</th><th scope="col">Evidence A</th><th scope="col">Evidence B</th><th scope="col">Impact</th></tr>
+            </thead>
+            <tbody id="conflict-rows"></tbody>
+          </table>
+        </div>
+        <p id="review-summary" class="status" role="status" hidden></p>
+        <form id="review-answer-form" class="review-answer-form" hidden>
+          <label for="review-answers">Your answers</label>
+          <p id="review-answer-help" class="field-hint">Write your answer after each ID and colon. Submit all answers together to start the testcase comparison.</p>
+          <textarea id="review-answers" maxlength="16000" rows="4" aria-describedby="review-answer-help review-answer-error" required></textarea>
+          <div class="form-footer">
+            <p id="review-answer-error" class="status" data-kind="error" role="alert"></p>
+            <button id="review-submit" class="primary-button" type="submit">Submit answers</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="report-panel" class="panel form-panel report-panel" aria-labelledby="report-title" hidden>
+        <div class="section-heading">
+          <div>
+            <span class="badge badge-ready">PDF ready</span>
+            <h2 id="report-title" tabindex="-1">Testcase gap report</h2>
+            <p id="report-description" class="section-description"></p>
+          </div>
+          <div class="actions">
+            <a id="report-open" class="button-link secondary-button" target="_blank" rel="noopener">Open PDF</a>
+            <a id="report-download" class="button-link primary-button" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+              Download PDF
+            </a>
+          </div>
+        </div>
+        <div class="pdf-preview" role="region" aria-label="Testcase gap report PDF preview">
+          <div id="pdf-toolbar" class="pdf-toolbar" hidden>
+            <button id="pdf-previous" class="secondary-button" type="button">Previous page</button>
+            <span id="pdf-page-label" aria-live="polite"></span>
+            <button id="pdf-next" class="secondary-button" type="button">Next page</button>
+          </div>
+          <p id="pdf-preview-message" class="status" role="status"></p>
+          <div id="pdf-page"></div>
+        </div>
+      </section>
+
+      <details id="result-panel" class="panel result-panel" hidden>
+        <summary class="result-heading">
+          <span>Run activity</span>
+          <span id="run-state" class="run-state"></span>
+        </summary>
+        <div class="result-block">
+          <h3>Output</h3>
+          <pre id="output"></pre>
+        </div>
+        <div id="errors-block" class="result-block" hidden>
+          <h3>CLI messages</h3>
+          <pre id="errors"></pre>
+        </div>
+      </details>
+    </main>
+
+    <script>
+      const form = document.querySelector("#agent-form");
+      const agentSelect = document.querySelector("#agent");
+      const agentDescription = document.querySelector("#agent-description");
+      const urlInput = document.querySelector("#confluence-url");
+      const workbookInput = document.querySelector("#workbook");
+      const additionalContext = document.querySelector("#additional-context");
+      const submitButton = document.querySelector("#submit-button");
+      const clearButton = document.querySelector("#clear-button");
+      const cancelButton = document.querySelector("#cancel-button");
+      const status = document.querySelector("#status");
+      const questionPanel = document.querySelector("#question-panel");
+      const questionMessage = document.querySelector("#question-message");
+      const permissionOperation = document.querySelector("#permission-operation");
+      const questionFields = document.querySelector("#question-fields");
+      const questionActions = document.querySelector("#question-actions");
+      const answerButton = document.querySelector("#answer-button");
+      const declineButton = document.querySelector("#decline-button");
+      const permissionOptions = document.querySelector("#permission-options");
+      const answerStatus = document.querySelector("#answer-status");
+      const resultPanel = document.querySelector("#result-panel");
+      const output = document.querySelector("#output");
+      const errorsBlock = document.querySelector("#errors-block");
+      const errors = document.querySelector("#errors");
+      const runState = document.querySelector("#run-state");
+      const progressSteps = [...document.querySelectorAll("[data-step]")];
+      const reviewPanel = document.querySelector("#review-panel");
+      const reviewTitle = document.querySelector("#review-title");
+      const reviewDescription = document.querySelector("#review-description");
+      const reviewCount = document.querySelector("#review-count");
+      const reviewEvidence = document.querySelector("#review-evidence");
+      const journeys = document.querySelector("#journeys");
+      const evidenceLimits = document.querySelector("#evidence-limits");
+      const tableRegion = document.querySelector("#conflict-table-region");
+      const conflictRows = document.querySelector("#conflict-rows");
+      const reviewSummary = document.querySelector("#review-summary");
+      const reviewAnswerForm = document.querySelector("#review-answer-form");
+      const reviewAnswerHelp = document.querySelector("#review-answer-help");
+      const reviewAnswers = document.querySelector("#review-answers");
+      const reviewSubmit = document.querySelector("#review-submit");
+      const reviewAnswerError = document.querySelector("#review-answer-error");
+      const reportPanel = document.querySelector("#report-panel");
+      const reportTitle = document.querySelector("#report-title");
+      const reportDescription = document.querySelector("#report-description");
+      const reportOpen = document.querySelector("#report-open");
+      const reportDownload = document.querySelector("#report-download");
+      const pdfToolbar = document.querySelector("#pdf-toolbar");
+      const pdfPrevious = document.querySelector("#pdf-previous");
+      const pdfNext = document.querySelector("#pdf-next");
+      const pdfPageLabel = document.querySelector("#pdf-page-label");
+      const pdfMessage = document.querySelector("#pdf-preview-message");
+      const pdfPage = document.querySelector("#pdf-page");
+      const maxWorkbookBytes = 10 * 1024 * 1024;
+      const reviewAgent = "Review Testcase Gaps";
+      let activeRun;
+      let pdfView;
+
+      function setStatus(message, kind = "info") {
+        status.textContent = message;
+        status.dataset.kind = kind;
+      }
+
+      function updateAgentDescription() {
+        const selected = agentSelect.selectedOptions[0];
+        const isReview = selected?.value === reviewAgent;
+        progressSteps[0].closest("nav").hidden = !isReview;
+        document.querySelector(".source-note").hidden = !isReview;
+        submitButton.textContent = isReview ? "Start review" : "Run agent";
+        if (isReview) {
+          agentDescription.textContent = "Review the DR and UI images, resolve conflicts, then compare the uploaded workbook.";
+          return;
+        }
+        agentDescription.textContent = selected?.dataset.description || "";
+        if (selected?.dataset.argumentHint) {
+          agentDescription.textContent += ` Inputs: ${selected.dataset.argumentHint}`;
+        }
+      }
+
+      async function loadAgents() {
+        try {
+          const response = await fetch("/agents");
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || "Could not load custom agents.");
+          }
+          if (!data.imageOnlyReview) {
+            throw new Error("Restart the local runner and reload this page to enable the DR-and-images-only review.");
+          }
+
+          agentSelect.replaceChildren();
+          for (const agent of data.agents) {
+            const option = document.createElement("option");
+            option.value = agent.name;
+            option.textContent = agent.name;
+            option.dataset.description = agent.description || "";
+            option.dataset.argumentHint = agent.argumentHint || "";
+            agentSelect.append(option);
+          }
+
+          const preferredAgent = data.agents.find(agent => agent.name === reviewAgent);
+          if (preferredAgent) {
+            agentSelect.value = preferredAgent.name;
+          }
+          agentSelect.disabled = data.agents.length === 0;
+          submitButton.disabled = data.agents.length === 0;
+          updateAgentDescription();
+        } catch (error) {
+          agentSelect.replaceChildren(new Option("Could not load agents", ""));
+          setStatus(error instanceof Error ? error.message : "Could not load custom agents.", "error");
+        }
+      }
+
+      async function fileToBase64(file) {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.addEventListener("load", () => resolve(reader.result));
+          reader.addEventListener("error", () => {
+            reject(reader.error || new Error("Could not read the selected workbook."));
+          });
+          reader.readAsDataURL(file);
+        });
+
+        if (typeof dataUrl !== "string") {
+          throw new Error("Could not encode the selected workbook.");
+        }
+
+        const separator = dataUrl.indexOf(",");
+        if (separator === -1) {
+          throw new Error("Could not encode the selected workbook.");
+        }
+        return dataUrl.slice(separator + 1);
+      }
+
+      function choicesFor(field = {}) {
+        const titled = field.oneOf ?? field.anyOf;
+        if (Array.isArray(titled)) {
+          return titled.map(option => ({ value: option.const, label: option.title ?? option.const }));
+        }
+        return (field.enum ?? []).map((value, index) => ({ value, label: field.enumNames?.[index] ?? value }));
+      }
+
+      function answerField(name, field, required, index) {
+        const block = document.createElement("div");
+        block.className = "field";
+        const id = `answer-${index}`;
+        const label = document.createElement("label");
+        label.htmlFor = id;
+        label.textContent = field.title || name;
+        const description = document.createElement("p");
+        description.id = `${id}-hint`;
+        description.className = "field-hint";
+        description.textContent = field.description || "";
+
+        const multiple = field.type === "array";
+        const choices = field.type === "boolean"
+          ? [{ value: true, label: "Yes" }, { value: false, label: "No" }]
+          : choicesFor(multiple ? field.items : field);
+        const useSelect = multiple || choices.length > 0;
+        const control = document.createElement(useSelect ? "select" : "input");
+        control.id = id;
+        control.required = required;
+        if (field.description) control.setAttribute("aria-describedby", description.id);
+        block.append(label, control);
+
+        let read;
+        if (useSelect) {
+          control.multiple = multiple;
+          if (!multiple) control.add(new Option("Choose an answer", ""));
+          choices.forEach(({ value, label }, i) => {
+            const selected = multiple ? field.default?.includes(value) : field.default === value;
+            control.add(new Option(label, String(i), false, selected));
+          });
+          const custom = document.createElement("input");
+          custom.type = "text";
+          custom.className = "answer-input custom-answer";
+          custom.maxLength = 8000;
+          custom.hidden = true;
+          custom.setAttribute("aria-label", `${label.textContent} (custom answer)`);
+          if (field.type !== "boolean") {
+            control.add(new Option("Enter a different answer", "custom"));
+            block.append(custom);
+            control.addEventListener("change", () => {
+              const isCustom = [...control.selectedOptions].some(option => option.value === "custom");
+              custom.hidden = !isCustom;
+              custom.required = isCustom;
+              if (isCustom) custom.focus();
+            });
+          }
+          read = () => {
+            const values = [...control.selectedOptions]
+              .filter(option => option.value !== "")
+              .map(option => option.value === "custom" ? custom.value : choices[option.value].value);
+            return multiple ? (values.length ? values : undefined) : values[0];
+          };
+        } else {
+          const numeric = field.type === "number" || field.type === "integer";
+          control.type = numeric ? "number" : "text";
+          control.className = "answer-input";
+          control.value = field.default ?? "";
+          if (numeric) {
+            control.step = field.type === "integer" ? "1" : "any";
+            if (Number.isFinite(field.minimum)) control.min = field.minimum;
+            if (Number.isFinite(field.maximum)) control.max = field.maximum;
+          } else {
+            control.maxLength = Math.min(field.maxLength ?? 8000, 8000);
+          }
+          read = () => control.value.trim() ? (numeric ? control.valueAsNumber : control.value) : undefined;
+        }
+        if (field.description) block.append(description);
+        questionFields.append(block);
+        return { control, read };
+      }
+
+      function showQuestion(run) {
+        const question = run.questions[0];
+        questionPanel.hidden = !question;
+        if (!question) {
+          permissionOptions.replaceChildren();
+          permissionOptions.hidden = true;
+          questionActions.hidden = false;
+          permissionOperation.hidden = true;
+          questionFields.hidden = false;
+          if (run.phase) showPhase(run.phase);
+          else {
+            runState.textContent = "Running";
+            setStatus(`Running ${run.agent}…`);
+          }
+          return;
+        }
+
+        questionMessage.textContent = question.message;
+        questionFields.replaceChildren();
+        answerStatus.textContent = "";
+        permissionOptions.replaceChildren();
+        const isPermission = question.type === "permission";
+        questionActions.hidden = isPermission;
+        permissionOptions.hidden = !isPermission;
+        permissionOperation.hidden = !isPermission;
+        questionFields.hidden = isPermission;
+        if (isPermission) {
+          const toolCall = question.toolCall || {};
+          const details = [
+            toolCall.title && `Operation: ${toolCall.title}`,
+            toolCall.name && `Tool: ${toolCall.name}`,
+            toolCall.kind && `Category: ${toolCall.kind}`,
+            toolCall.rawInput !== undefined && `Requested input:\n${typeof toolCall.rawInput === "string"
+              ? toolCall.rawInput
+              : JSON.stringify(toolCall.rawInput, null, 2)}`
+          ].filter(Boolean);
+          permissionOperation.textContent = details.join("\n\n") || "Copilot did not supply additional operation details.";
+          question.options.forEach(option => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = ["allow_once", "allow_always"].includes(option.kind)
+              ? "primary-button"
+              : "secondary-button";
+            const remember = option.kind.endsWith("_always")
+              ? " (remember this permission)"
+              : option.kind.endsWith("_once")
+                ? " (this request only)"
+                : "";
+            button.textContent = `${option.name}${remember}`;
+            button.addEventListener("click", () => sendAnswer("permission", option.optionId));
+            permissionOptions.append(button);
+          });
+          runState.textContent = "Permission needed";
+          setStatus("Choose whether to allow this specific operation. Tool permissions do not authorize requirement decisions.");
+          (permissionOptions.querySelector("button") ?? cancelButton).focus();
+          return;
+        }
+
+        const fields = Object.entries(question.schema.properties);
+        const required = new Set(question.schema.required ?? fields.map(([name]) => name));
+        run.fields = fields.map(([name, field], i) => [name, answerField(name, field, required.has(name), i)]);
+        runState.textContent = "Waiting for answers";
+        setStatus("Copilot needs your answers to continue.");
+        (run.fields[0]?.[1].control ?? answerButton).focus();
+      }
+
+      async function postAnswer(run, answer) {
+        const response = await fetch("/ask/answer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ runId: run.id, ...answer }),
+          signal: run.controller.signal
+        });
+        if (!response.ok) {
+          throw new Error((await response.json()).error || `Could not send answers (${response.status}).`);
+        }
+      }
+
+      async function sendAnswer(action, optionId) {
+        const run = activeRun;
+        const question = run?.questions[0];
+        if (!question || run.sending) return;
+
+        const content = action === "accept" ? Object.fromEntries(run.fields
+          .map(([name, field]) => [name, field.read()])
+          .filter(([, value]) => value !== undefined)) : undefined;
+        run.sending = answerButton.disabled = declineButton.disabled = true;
+        [...permissionOptions.querySelectorAll("button")].forEach(button => { button.disabled = true; });
+        answerStatus.textContent = "";
+        try {
+          await postAnswer(run, {
+            questionId: question.questionId,
+            interactionId: question.interactionId,
+            action,
+            content,
+            optionId
+          });
+          if (activeRun === run && !run.finished) {
+            run.questions.shift();
+            showQuestion(run);
+          }
+        } catch (error) {
+          if (activeRun === run && !run.controller.signal.aborted) {
+            answerStatus.dataset.kind = "error";
+            answerStatus.textContent = error.message;
+          }
+        } finally {
+          if (activeRun === run) {
+            run.sending = answerButton.disabled = declineButton.disabled = false;
+            [...permissionOptions.querySelectorAll("button")].forEach(button => { button.disabled = false; });
+          }
+        }
+      }
+
+      function setStep(step, finished = false) {
+        const activeIndex = progressSteps.findIndex(item => item.dataset.step === step);
+        progressSteps.forEach((item, index) => {
+          if (!finished && activeIndex === index) item.setAttribute("aria-current", "step");
+          else item.removeAttribute("aria-current");
+          item.dataset.complete = String(finished || index < activeIndex);
+        });
+      }
+
+      function showPhase(event) {
+        switch (event.phase) {
+          case "fetching":
+            setStep("setup");
+            runState.textContent = "Fetching evidence";
+            setStatus("Fetching the DR page and its UI images. Other attachments are not downloaded.");
+            break;
+          case "selecting-model":
+            setStep("review");
+            runState.textContent = "Assessing DR complexity";
+            setStatus("Assessing the DR and UI images to choose an appropriate model.");
+            break;
+          case "reviewing":
+            setStep("review");
+            runState.textContent = "Reviewing requirements";
+            setStatus(`${activeRun?.selectedModel
+              ? `Selected ${activeRun.selectedModel.name} for ${activeRun.selectedModel.complexity} DR complexity. ${activeRun.selectedModel.rationale} `
+              : ""}${event.imageCount
+              ? `Checking the DR against ${event.imageCount} UI ${event.imageCount === 1 ? "image" : "images"}.`
+              : "Checking the DR. No UI images were found on the page."}`);
+            break;
+          case "comparing":
+            setStep("report");
+            runState.textContent = "Comparing testcases";
+            setStatus("Checking your decisions and comparing the uploaded testcases with the DR and UI evidence.");
+            break;
+          case "rendering":
+            runState.textContent = "Preparing PDF";
+            setStatus("Validating the findings and generating the PDF.");
+            break;
+        }
+      }
+
+      function fillList(list, items) {
+        list.replaceChildren(...items.map(item => {
+          const entry = document.createElement("li");
+          entry.textContent = item;
+          return entry;
+        }));
+        list.parentElement.hidden = !items.length;
+      }
+
+      function showReview(run, event) {
+        const { questions, confirmed_journeys: confirmed, evidence_limits: limits } = event.register;
+        const { followUp, questionId } = event;
+        run.reviewQuestionId = questionId;
+        reviewPanel.hidden = false;
+        reviewTitle.textContent = followUp ? "Clarify remaining decisions" : "Conflicts and decisions";
+        reviewDescription.textContent = followUp
+          ? "Only the items below still need an answer. Decisions you already resolved are kept."
+          : "Compare the evidence and resolve any decisions that affect testcase coverage.";
+        fillList(journeys, confirmed);
+        fillList(evidenceLimits, limits);
+        reviewEvidence.hidden = !confirmed.length && !limits.length;
+        reviewCount.classList.toggle("badge-ready", !questions.length);
+        reviewCount.textContent = followUp
+          ? `${questions.length} ${questions.length === 1 ? "item needs" : "items need"} clarification`
+          : questions.length
+          ? `${questions.length} ${questions.length === 1 ? "decision" : "decisions"} to resolve`
+          : "No blockers";
+        tableRegion.hidden = !questions.length;
+        conflictRows.replaceChildren(...questions.map(item => {
+          const row = document.createElement("tr");
+          const id = document.createElement("th");
+          id.scope = "row";
+          id.textContent = item.id;
+          row.append(id);
+          const topic = document.createElement("strong");
+          topic.textContent = item.topic;
+          const question = document.createElement("span");
+          question.className = "table-question";
+          question.textContent = item.question;
+          const topicCell = row.insertCell();
+          topicCell.append(topic, question);
+          if (followUp) {
+            const previous = document.createElement("details");
+            previous.className = "table-previous-answer";
+            const label = document.createElement("summary");
+            label.textContent = "Previous answers";
+            const text = document.createElement("div");
+            text.textContent = item.previous_answer;
+            previous.append(label, text);
+            topicCell.append(previous);
+          }
+          for (const text of [item.evidence_a, item.evidence_b, item.impact]) row.insertCell().textContent = text;
+          return row;
+        }));
+        reviewAnswerForm.hidden = !questionId;
+        reviewSummary.hidden = !!questions.length;
+        reviewSummary.textContent = questions.length ? "" : "No blocking conflicts or decisions. The testcase comparison can continue.";
+        if (questionId) {
+          setStep("review");
+          reviewAnswerHelp.textContent = followUp
+            ? "Write the missing details after each ID and colon. Submit all follow-up answers together."
+            : "Write your answer after each ID and colon. Submit all answers together to start the testcase comparison.";
+          reviewSubmit.textContent = followUp ? "Submit follow-up answers" : "Submit answers";
+          reviewSubmit.disabled = reviewAnswers.readOnly = false;
+          reviewAnswers.removeAttribute("aria-invalid");
+          reviewAnswerError.textContent = "";
+          reviewAnswers.value = questions.map(item => `${item.id}: `).join("\n");
+          reviewAnswers.rows = Math.max(4, Math.min(12, questions.length + 2));
+          runState.textContent = followUp ? "Waiting for clarification" : "Waiting for answers";
+          setStatus(followUp
+            ? "The review is paused. Clarify the remaining items to continue."
+            : "The review is paused. Submit all answers to start the testcase comparison.");
+          reviewTitle.focus();
+        }
+      }
+
+      function markReviewAnswersSubmitted(run) {
+        if (!run.reviewQuestionId) return;
+        run.reviewQuestionId = undefined;
+        reviewAnswerForm.hidden = true;
+        reviewSummary.hidden = false;
+        reviewSummary.textContent = "Answers submitted for review.";
+        reviewCount.textContent = "Answers submitted";
+      }
+
+      async function sendReviewAnswers() {
+        const run = activeRun;
+        const questionId = run?.reviewQuestionId;
+        if (!questionId || reviewSubmit.disabled) return;
+        const isCurrent = () => activeRun === run && run.reviewQuestionId === questionId;
+        reviewSubmit.disabled = reviewAnswers.readOnly = true;
+        reviewAnswers.removeAttribute("aria-invalid");
+        reviewAnswerError.textContent = "";
+        try {
+          await postAnswer(run, {
+            questionId,
+            action: "accept",
+            content: { answers: reviewAnswers.value }
+          });
+          if (isCurrent()) markReviewAnswersSubmitted(run);
+        } catch (error) {
+          if (isCurrent() && !run.controller.signal.aborted) {
+            reviewSubmit.disabled = reviewAnswers.readOnly = false;
+            reviewAnswerError.textContent = error.message;
+            reviewAnswers.setAttribute("aria-invalid", "true");
+            reviewAnswers.focus();
+          }
+        }
+      }
+
+      function updatePdfButtons(view) {
+        pdfPrevious.disabled = view.busy || view.page <= 1;
+        pdfNext.disabled = view.busy || view.page >= view.document.numPages;
+      }
+
+      function pdfError(error) {
+        pdfMessage.dataset.kind = "error";
+        pdfMessage.textContent = `PDF preview unavailable: ${error.message}. You can still open or download the report.`;
+      }
+
+      async function renderPdfPage(view, pageNumber) {
+        view.busy = true;
+        updatePdfButtons(view);
+        pdfMessage.dataset.kind = "info";
+        pdfMessage.textContent = "Rendering PDF page...";
+        try {
+          const page = await view.document.getPage(pageNumber);
+          if (pdfView !== view) return;
+          const viewport = page.getViewport({ scale: 1.75 });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          canvas.setAttribute("role", "img");
+          canvas.setAttribute("aria-label", `Report page ${pageNumber} of ${view.document.numPages}`);
+          await page.render({ canvas, viewport }).promise;
+          if (pdfView !== view) return;
+          view.page = pageNumber;
+          pdfPage.replaceChildren(canvas);
+          pdfPage.scrollTop = 0;
+          pdfPageLabel.textContent = `Page ${pageNumber} of ${view.document.numPages}`;
+          pdfMessage.textContent = "";
+          pdfToolbar.hidden = false;
+        } catch (error) {
+          if (pdfView === view) pdfError(error);
+        } finally {
+          view.busy = false;
+          if (pdfView === view) updatePdfButtons(view);
+        }
+      }
+
+      async function loadPdfPreview(url) {
+        const view = { page: 0 };
+        pdfView = view;
+        pdfMessage.dataset.kind = "info";
+        pdfMessage.textContent = "Loading PDF preview...";
+        try {
+          const pdf = await import("/pdf-assets/build/pdf.min.mjs");
+          if (pdfView !== view) return;
+          pdf.GlobalWorkerOptions.workerSrc = "/pdf-assets/build/pdf.worker.min.mjs";
+          view.loading = pdf.getDocument({
+            url,
+            standardFontDataUrl: "/pdf-assets/standard_fonts/",
+            wasmUrl: "/pdf-assets/wasm/"
+          });
+          view.document = await view.loading.promise;
+          if (pdfView === view) await renderPdfPage(view, 1);
+        } catch (error) {
+          if (pdfView === view) pdfError(error);
+        }
+      }
+
+      function changePdfPage(offset) {
+        const view = pdfView;
+        if (!view?.document || view.busy) return;
+        const page = view.page + offset;
+        if (page >= 1 && page <= view.document.numPages) renderPdfPage(view, page);
+      }
+
+      function showReport(event) {
+        reportDescription.textContent = event.title.includes(event.functionKey)
+          ? event.title
+          : `${event.functionKey} | ${event.title}`;
+        reportOpen.href = event.url;
+        reportDownload.href = event.downloadUrl;
+        reportPanel.hidden = false;
+        loadPdfPreview(event.url);
+        reportTitle.focus();
+      }
+
+      function resetReview() {
+        reviewPanel.hidden = reportPanel.hidden = true;
+        const oldPdf = pdfView;
+        pdfView = undefined;
+        if (oldPdf?.loading) oldPdf.loading.destroy().catch(error => console.error("Could not close the PDF preview.", error));
+        pdfToolbar.hidden = true;
+        pdfPage.replaceChildren();
+        pdfMessage.textContent = "";
+        reviewCount.classList.remove("badge-ready");
+        reviewAnswerError.textContent = "";
+        reviewAnswers.removeAttribute("aria-invalid");
+        reviewSubmit.disabled = reviewAnswers.readOnly = false;
+        setStep("setup");
+      }
+
+      function handleRunEvent(run, event) {
+        switch (event.type) {
+          case "start":
+            run.id = event.runId;
+            resultPanel.hidden = false;
+            break;
+          case "output":
+            output.append(event.text);
+            break;
+          case "diagnostic":
+            errors.append(event.text);
+            errorsBlock.hidden = false;
+            break;
+          case "phase":
+            if (event.phase === "comparing") markReviewAnswersSubmitted(run);
+            run.phase = event;
+            if (!run.questions.length) showPhase(event);
+            break;
+          case "model":
+            run.selectedModel = event;
+            runState.textContent = "Switching to selected model";
+            setStatus(`Selected ${event.name} for ${event.complexity} DR complexity. ${event.rationale}`);
+            break;
+          case "review":
+            showReview(run, event);
+            break;
+          case "report":
+            run.reportReady = true;
+            if (!tableRegion.hidden) {
+              reviewTitle.textContent = "Conflicts and decisions";
+              reviewDescription.textContent = "Your confirmed decisions were used in the testcase comparison.";
+              reviewCount.classList.add("badge-ready");
+              reviewCount.textContent = "Resolved";
+              reviewSummary.textContent = "All conflicts and decisions for this review are resolved.";
+            }
+            showReport(event);
+            break;
+          case "question":
+          case "permission":
+            run.questions.push(event);
+            if (run.questions.length === 1) showQuestion(run);
+            break;
+          case "done":
+            run.finished = true;
+            if (!output.textContent) output.textContent = "(No output)";
+            if (run.reportReady) {
+              setStep("report", true);
+              runState.textContent = "Complete";
+              setStatus("Your report is ready to preview or download.");
+              break;
+            }
+            runState.textContent = event.stopReason === "end_turn" ? "Turn finished" : "Stopped";
+            setStatus(event.stopReason === "end_turn"
+              ? "Copilot finished the turn. See the response for the workflow result."
+              : `Copilot stopped (${event.stopReason}). See the agent response.`,
+              event.stopReason === "end_turn" ? "info" : "error");
+            break;
+          case "error":
+            throw new Error(event.message);
+        }
+      }
+
+      async function readRun(response, run) {
+        if (!response.headers.get("Content-Type")?.includes("application/x-ndjson") || !response.body) {
+          throw new Error("The server is not running the interactive runner. Restart it and reload this page.");
+        }
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = "";
+        try {
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += value;
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+            for (const line of lines) {
+              if (line) handleRunEvent(run, JSON.parse(line));
+            }
+          }
+          if (!run.finished || buffer.trim()) throw new Error("The runner disconnected before reporting a result.");
+        } finally {
+          reader.releaseLock();
+        }
+      }
+
+      async function runAgent() {
+        if (activeRun || agentSelect.disabled) return;
+        const file = workbookInput.files[0];
+        if (!file) {
+          setStatus("Choose a reviewed .xlsx workbook.", "error");
+          workbookInput.focus();
+          return;
+        }
+        if (file.size > maxWorkbookBytes) {
+          setStatus("The workbook exceeds the 10 MiB upload limit.", "error");
+          workbookInput.focus();
+          return;
+        }
+
+        const run = { agent: agentSelect.value, controller: new AbortController(), questions: [] };
+        activeRun = run;
+        const inputs = [submitButton, clearButton, agentSelect, urlInput, workbookInput, additionalContext];
+        inputs.forEach(input => { input.disabled = true; });
+        cancelButton.hidden = false;
+        resultPanel.hidden = true;
+        resultPanel.open = run.agent !== reviewAgent;
+        resetReview();
+        output.textContent = errors.textContent = "";
+        errorsBlock.hidden = true;
+        runState.textContent = "Running";
+        setStatus(`Running ${run.agent}…`);
+
+        try {
+          const response = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              agentName: run.agent,
+              confluenceUrl: urlInput.value.trim(),
+              workbook: {
+                name: file.name,
+                base64: await fileToBase64(file)
+              },
+              additionalContext: additionalContext.value.trim()
+            }),
+            signal: run.controller.signal
+          });
+          if (!response.ok) {
+            throw new Error((await response.json()).error || `Request failed (${response.status}).`);
+          }
+          await readRun(response, run);
+        } catch (error) {
+          const cancelled = run.controller.signal.aborted;
+          runState.textContent = cancelled ? "Cancelled" : "Stopped";
+          if (!cancelled) resultPanel.open = true;
+          setStatus(cancelled ? "Run cancelled." : error.message, cancelled ? "info" : "error");
+        } finally {
+          if (!run.finished) run.controller.abort();
+          activeRun = undefined;
+          questionPanel.hidden = cancelButton.hidden = true;
+          questionFields.replaceChildren();
+          answerButton.disabled = declineButton.disabled = false;
+          if (run.reviewQuestionId && !reviewAnswerForm.hidden) {
+            reviewSubmit.disabled = reviewAnswers.readOnly = true;
+            reviewAnswerError.textContent = "This run ended before the answers were submitted.";
+          }
+          inputs.forEach(input => { input.disabled = false; });
+        }
+      }
+
+      agentSelect.addEventListener("change", updateAgentDescription);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        runAgent();
+      });
+      form.addEventListener("keydown", event => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+      questionPanel.addEventListener("submit", event => {
+        event.preventDefault();
+        sendAnswer("accept");
+      });
+      reviewAnswerForm.addEventListener("submit", event => {
+        event.preventDefault();
+        sendReviewAnswers();
+      });
+      pdfPrevious.addEventListener("click", () => changePdfPage(-1));
+      pdfNext.addEventListener("click", () => changePdfPage(1));
+      declineButton.addEventListener("click", () => sendAnswer("decline"));
+      cancelButton.addEventListener("click", () => activeRun?.controller.abort());
+      clearButton.addEventListener("click", () => {
+        urlInput.value = "";
+        workbookInput.value = "";
+        additionalContext.value = "";
+        resultPanel.hidden = true;
+        resetReview();
+        setStatus("");
+        urlInput.focus();
+      });
+
+      loadAgents();
+    </script>
+  </body>
+</html>

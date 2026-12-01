@@ -1,0 +1,891 @@
+{
+  "schemaVersion": "1.0",
+  "functionKey": "WCRM010301",
+  "status": "agreed",
+  "page": {
+    "id": "1646690475",
+    "title": "[WCRM010301] TMT Activity Maintenance - PM",
+    "version": 151,
+    "when": "2026-11-06T11:29:24.853Z",
+    "url": "https://tdem.atlassian.net/wiki/spaces/TC1/pages/1646690475/WCRM010301+TMT+Activity+Maintenance+-+PM",
+    "spaceKey": "TC1"
+  },
+  "sources": {
+    "api": "v2",
+    "page": {
+      "id": "1646690475",
+      "version": 151,
+      "when": "2026-11-06T11:29:24.853Z"
+    },
+    "attachments": {
+      "Item_desc_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_301 (3) (1).xlsx": {
+        "id": "att1739587743",
+        "version": 1,
+        "file": "Item_desc_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_301 (3) (1).xlsx",
+        "source": "confluence"
+      },
+      "API_Details_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_3013.xlsx": {
+        "id": "att1740243159",
+        "version": 1,
+        "file": "API_Details_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_3013.xlsx",
+        "source": "confluence"
+      },
+      "Data_Map_Periodic_Maintenance(Activity_Master_Maintenance)_TMT (2) (2) (1) (2) 1 (1) (1).xlsx": {
+        "id": "att1740963897",
+        "version": 1,
+        "file": "Data_Map_Periodic_Maintenance(Activity_Master_Maintenance)_TMT (2) (2) (1) (2) 1 (1) (1).xlsx",
+        "source": "confluence"
+      }
+    },
+    "fingerprint": "page:1646690475@151|API_Details_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_3013.xlsx@1|Data_Map_Periodic_Maintenance(Activity_Master_Maintenance)_TMT (2) (2) (1) (2) 1 (1) (1).xlsx@1|Item_desc_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_301 (3) (1).xlsx@1"
+  },
+  "identified": {
+    "objective": "The objective of this screen is to allow TMT users to configure Periodic Maintenance (TMT) activity setup by maintaining Service/Repair Inspection Items, mandatory item settings, Contact Process, Communication Channel, and Activity Day definitions for the selected Activity Type. The maintained configuration will be used as the master setup during call plan generation and customer follow-up activities.",
+    "preCondition": "- User must be logged into the CRM system with valid credentials and TMT role access.\n- Required master data must be available for Activity Type, Repair/Service Code, Contact Process, and Channel.",
+    "postCondition": "- Upon successful Save, the system stores the Service & Repair Inspection Item configuration, including Item, Mandatory, Contact Process, Channel, and Activity Day details.\n- Saved configuration becomes available for activity generation and customer follow-up processing.\n- Mandatory flag configuration is saved and used to identify Repair/Inspection Code Items that Dealer must include in activity.\n- Deleted Item records are no longer displayed after successful Save and should not be available to the Dealer (DLR).\n- Dealer should be able to see and configured the added item from TMT.",
+    "modes": [
+      {
+        "name": "Initial Mode",
+        "section": "Activity Type",
+        "description": "System loads the screen with Periodic Maintenance as the selected Activity Type. On selection of Periodic Maintenance Item Radio button, Periodic Maintenance Item section data will be displayed.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Initial Mode",
+        "section": "Service and Repair Inspection Item",
+        "description": "Service and Repair Inspection Item grid is displayed. Repair/Inspection Code Items dropdowns, Mandatory checkboxes, Add Row, and Delete Row actions are disabled. Row Number and Status columns are displayed in read-only mode.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Initial Mode",
+        "section": "Contact Channel Details",
+        "description": "Contact Channel Details grid is displayed. Contact Process and Channel dropdowns, Activity Day field, Add Button and Delete Icon actions are enabled. Row Number and Status columns are displayed in read-only mode.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Initial Mode",
+        "section": "Action Button Section",
+        "description": "Save button and Set template will be displayed and enabled",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Add Mode",
+        "section": "Activity Type",
+        "description": "Activity Type options are displayed and enabled for selection.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Add Mode",
+        "section": "Service and Repair Inspection Item",
+        "description": "Service and Repair Inspection Item grid is displayed. Item dropdowns and Mandatory checkboxes are enabled. Add Row and Delete Row actions are available and enabled. Row Number and Status columns are displayed in read-only mode.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Add Mode",
+        "section": "Contact Channel Details",
+        "description": "Contact Channel Details grid is displayed. Contact Process and Channel dropdowns are enabled for selection. Activity Day field is enabled. Add Button and Delete Icon actions are available. Row Number and Status columns are displayed in read-only mode.",
+        "source": "dr-page:Screen Mode"
+      },
+      {
+        "name": "Add Mode",
+        "section": "Action Button Section",
+        "description": "Save button and Set template will be displayed and enabled",
+        "source": "dr-page:Screen Mode"
+      }
+    ],
+    "fields": [
+      {
+        "label": "Repair/Inspection Code",
+        "section": "Service & Repair Inspection",
+        "source": "dr-page:Display Order"
+      },
+      {
+        "label": "Activity Day & Channel",
+        "section": "Contact Channel Details",
+        "source": "dr-page:Display Order"
+      },
+      {
+        "label": "Periodic Maintenance",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Additional Rejected Job",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "DCM Vehicle",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "TCFR+",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "SSC/SCS",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Body & Paint",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "BP Insurance Renewal",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Upload",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Post Service Follow Up (PSFU)",
+        "section": "Activity Type",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Status",
+        "section": "Common",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "NO.",
+        "section": "Service & Repair Inspection",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Description",
+        "section": "Service & Repair Inspection",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Mandatory",
+        "section": "Service & Repair Inspection",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Action",
+        "section": "Service & Repair Inspection",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Add Row",
+        "section": "Service & Repair Inspection",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Contact Process",
+        "section": "Contact Channel Details",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Channel",
+        "section": "Contact Channel Details",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Activity Day",
+        "section": "Contact Channel Details",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Add Row",
+        "section": "Contact Channel Details",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Delete Row",
+        "section": "Contact Channel Details",
+        "source": "item-desc:UI_Components"
+      },
+      {
+        "label": "Save",
+        "section": "Footer",
+        "source": "item-desc:UI_Components"
+      }
+    ],
+    "actions": [
+      {
+        "label": "EVT_WCRM010301_01 Load Screen",
+        "state": "System loads Setup Activity screen with default PM configuration",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_02 Select Periodic Maintenance",
+        "state": "User selects the \"Periodic Maintenance\" radio button",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_03 Add Inspection Row",
+        "state": "User clicks Add Row to add inspection",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_04 Delete Inspection Row",
+        "state": "User deletes inspection row",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_05 Select Repair Code",
+        "state": "User selects repair/inspection code",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_06 Update Mandatory",
+        "state": "User updates mandatory checkbox",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_07 Add Contact Row",
+        "state": "User clicks Add Row in contact section",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_08 Enter Activity Day",
+        "state": "User enters activity day numeric value only",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_09 Save Activity",
+        "state": "User clicks Save to store configuration",
+        "source": "item-desc:UI_Events"
+      },
+      {
+        "label": "EVT_WCRM010301_10 Update Action",
+        "state": "User opens the created activity by TMT then Radio button will be disabled and Activity Type cannot be changed",
+        "source": "item-desc:UI_Events"
+      }
+    ],
+    "permissions": [
+      {
+        "Role": "TMT",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR - Admin",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR - User (Staff)",
+        "Screen Access": "Y"
+      },
+      {
+        "Role": "DLR-Manager",
+        "Screen Access": "Y"
+      }
+    ],
+    "apis": [
+      {
+        "value": "API-WCRM010301-001",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-005",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-006",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-007",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-002",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-003",
+        "source": "api-map:API_Endpoints"
+      },
+      {
+        "value": "API-WCRM010301-004",
+        "source": "api-map:API_Endpoints"
+      }
+    ],
+    "screens": [],
+    "figma": [
+      {
+        "url": "https://www.figma.com/design/YOzP9s2yKCJr4yf6XlNPAO/Toyota-%7C-TopsCRM-Design?node-id=801-31910&t=1ZaLM4ugqW7S0Syo-1",
+        "fileKey": "YOzP9s2yKCJr4yf6XlNPAO",
+        "nodeId": "801:31910",
+        "source": "dr-page"
+      }
+    ],
+    "images": [],
+    "workbooks": {
+      "Item_Desc_": "Item_desc_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_301 (3) (1).xlsx",
+      "API_Data_Map_Details_": "API_Details_Periodic_Maintenance(Activity_Master_Maintenance)_TMT_3013.xlsx",
+      "DATA_MAP_": "Data_Map_Periodic_Maintenance(Activity_Master_Maintenance)_TMT (2) (2) (1) (2) 1 (1) (1).xlsx"
+    },
+    "missing": [
+      "UX Design section",
+      "UX Design screen image"
+    ],
+    "conflictReview": [
+      {
+        "id": "dr_vs_ux",
+        "status": "checked"
+      },
+      {
+        "id": "dr_vs_item_desc",
+        "status": "checked"
+      },
+      {
+        "id": "api_map_vs_data_map",
+        "status": "checked"
+      },
+      {
+        "id": "rules_vs_workbook",
+        "status": "checked"
+      },
+      {
+        "id": "flow_consistency",
+        "status": "checked"
+      }
+    ],
+    "candidateReviews": [
+      {
+        "id": "CHK-01",
+        "disposition": "dismissed",
+        "rationale": "Display Order label combines two Contact Channel columns (Activity Day, Channel) that exist in Item_Desc."
+      },
+      {
+        "id": "CHK-02",
+        "disposition": "dismissed",
+        "rationale": "DR 'Add' button is the Add Row button in Item_Desc."
+      },
+      {
+        "id": "CHK-03",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-006"
+      },
+      {
+        "id": "CHK-04",
+        "disposition": "gap",
+        "question": "Behavior of the other Activity Type radios (Additional Rejected Job, DCM Vehicle, etc.) is unstated; only Periodic Maintenance is specified.",
+        "blocking": false,
+        "rationale": "This DR scopes Periodic Maintenance; other types presumably handled by their own DRs."
+      },
+      {
+        "id": "CHK-05",
+        "disposition": "dismissed",
+        "rationale": "Common is an Item_Desc grouping for the Status field, not a screen mode section."
+      },
+      {
+        "id": "CHK-06",
+        "disposition": "dismissed",
+        "rationale": "Footer is the Action Button Section holding Save."
+      },
+      {
+        "id": "CHK-07",
+        "disposition": "gap",
+        "question": "Lookup GET APIs for contact-processes and channels have no DATA_MAP entity.",
+        "blocking": false,
+        "rationale": "Master-data lookups; the values are addressed by CONFLICT-001/003."
+      },
+      {
+        "id": "CHK-08",
+        "disposition": "gap",
+        "question": "DATA_MAP entity ENT_004 API list omits PUT/DELETE used in field mappings.",
+        "blocking": false,
+        "rationale": "Workbook housekeeping; field mappings are present."
+      },
+      {
+        "id": "CHK-09",
+        "disposition": "gap",
+        "question": "DATA_MAP entity ENT_007 API list differs from its field mappings.",
+        "blocking": false,
+        "rationale": "Workbook housekeeping; field mappings are present."
+      },
+      {
+        "id": "CHK-10",
+        "disposition": "gap",
+        "question": "Combo path /WCRM0001/ differs from endpoint path /WCRM200011/ for inspection-codes.",
+        "blocking": false,
+        "rationale": "Endpoint table lists the lookup under WCRM200011; combo path looks like a typo."
+      },
+      {
+        "id": "CHK-11",
+        "disposition": "gap",
+        "question": "Combo path /WCRM0001/ differs from endpoint path for contact-processes.",
+        "blocking": false,
+        "rationale": "Same prefix typo as CHK-10."
+      },
+      {
+        "id": "CHK-12",
+        "disposition": "gap",
+        "question": "Combo path /WCRM0001/ differs from endpoint path for channels.",
+        "blocking": false,
+        "rationale": "Same prefix typo as CHK-10."
+      },
+      {
+        "id": "CHK-13",
+        "disposition": "dismissed",
+        "rationale": "Status is system-generated (ADD/UPD/DEL) and always sent; not user-mandatory."
+      },
+      {
+        "id": "CHK-14",
+        "disposition": "dismissed",
+        "rationale": "Mandatory checkbox is optional to tick but always sent as Y/N (default N)."
+      },
+      {
+        "id": "CHK-15",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-005"
+      },
+      {
+        "id": "CHK-16",
+        "disposition": "gap",
+        "question": "Delete note refers to a 'Mileage record' not present on this screen; the in-use delete rule applies to which records?",
+        "blocking": false,
+        "rationale": "ERR0039 states the in-use block for Repair/Inspection codes; wording looks inherited from another DR."
+      },
+      {
+        "id": "CHK-17",
+        "disposition": "gap",
+        "question": "Generic 'appropriate validation messages' wording.",
+        "blocking": false,
+        "rationale": "Specific messages are catalogued in section 4."
+      },
+      {
+        "id": "CHK-18",
+        "disposition": "conflict",
+        "conflictId": "CONFLICT-004"
+      },
+      {
+        "id": "CHK-19",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-20",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-21",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-22",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-23",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-24",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-25",
+        "disposition": "gap",
+        "question": "Event IDs in API workbook (EVT-WCRM010301-001/002/010/020) do not match Item_Desc UI events (EVT_WCRM010301_01..10).",
+        "blocking": false,
+        "rationale": "ID format/numbering mismatch; intent is inferable from API purposes."
+      },
+      {
+        "id": "CHK-26",
+        "disposition": "dismissed",
+        "rationale": "Delete Row is covered by EVT_WCRM010301_04 Delete Inspection Row and the Delete Icon rule."
+      },
+      {
+        "id": "CHK-27",
+        "disposition": "gap",
+        "question": "Event has no API in API_Endpoints.Event_ID (load/delete/mandatory are client-side or via save; Save/Update map to POST/PUT under a different event ID).",
+        "blocking": false,
+        "rationale": "Behavior inferable from API purposes; save APIs exist."
+      },
+      {
+        "id": "CHK-28",
+        "disposition": "gap",
+        "question": "Event has no API in API_Endpoints.Event_ID (load/delete/mandatory are client-side or via save; Save/Update map to POST/PUT under a different event ID).",
+        "blocking": false,
+        "rationale": "Behavior inferable from API purposes; save APIs exist."
+      },
+      {
+        "id": "CHK-29",
+        "disposition": "gap",
+        "question": "Event has no API in API_Endpoints.Event_ID (load/delete/mandatory are client-side or via save; Save/Update map to POST/PUT under a different event ID).",
+        "blocking": false,
+        "rationale": "Behavior inferable from API purposes; save APIs exist."
+      },
+      {
+        "id": "CHK-30",
+        "disposition": "gap",
+        "question": "Event has no API in API_Endpoints.Event_ID (load/delete/mandatory are client-side or via save; Save/Update map to POST/PUT under a different event ID).",
+        "blocking": false,
+        "rationale": "Behavior inferable from API purposes; save APIs exist."
+      },
+      {
+        "id": "CHK-31",
+        "disposition": "gap",
+        "question": "Event has no API in API_Endpoints.Event_ID (load/delete/mandatory are client-side or via save; Save/Update map to POST/PUT under a different event ID).",
+        "blocking": false,
+        "rationale": "Behavior inferable from API purposes; save APIs exist."
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "CONFLICT-001",
+        "topic": "Channel dropdown values",
+        "sourceA": "dr-page On-Load Operation > Default Data (L156-165): \"The valid TMT contact channels are Email, and SMS. Other contact channels (LINE and T-Connect) will be managed in the CareCenter system\"",
+        "sourceB": "item-desc UI_Components Channel (L24): populate \"T-Connect\", \"Email\" and \"TMT LON\"; enum T_CONNECT,EMAIL,TMT_LON",
+        "impact": "The Channel options, and which channels need a template on Save, differ by source.",
+        "question": "Which channel values does the Channel dropdown offer?",
+        "candidate": "",
+        "resolution": "Dropdown offers Email and SMS (DR authoritative). Item_Desc CMP-018 and API-002 enum (T_CONNECT, EMAIL, TMT_LON) are an outdated draft; LINE/T-Connect handled in CareCenter."
+      },
+      {
+        "id": "CONFLICT-002",
+        "topic": "Activity Day allowed range and length",
+        "sourceA": "dr-page Validations (Frontend Check) L178-185: value between -30 and 30, max 2 digits, range -30; item-desc Activity Day (L25): -1 to -30 for Service Followup, 1 to 30 for Contact Process",
+        "sourceB": "item-desc Activity Day (L25): length 5, range -365 to 365; dr-page Submit Validations: range defined in backend; ERR0039 reused for Service Follow-up range",
+        "impact": "Cannot define the numeric validation and the error shown for out-of-range Activity Day.",
+        "question": "What are the allowed Activity Day range, max digits and sign rule for Service Follow-up?",
+        "candidate": "",
+        "resolution": "Activity Day range -30 to 30 excluding 0 (ERR0039). Negative (-1..-30) = days before due date/event (Service Follow-up); positive (1..30) = after/advance (Appointment Confirmation) per Item_Desc CMP-019. Max 2 digits excluding minus sign; UI string up to 3 chars. -365..365 / length 5 is only the DB column constraint (INTEGER in tb_t_act_contact_channel_detail); business validation on this screen is -30..30."
+      },
+      {
+        "id": "CONFLICT-003",
+        "topic": "Contact Process dropdown values",
+        "sourceA": "dr-page Common On-Load Details (L172-177): Contact process dropdown populated as: Service Follow-up",
+        "sourceB": "item-desc Contact Process (L23): \"Service Followup\" and \"Appointment Confirmation\"; enum SERVICE_FOLLOW_UP,APPOINTMENT_CONFIRMATION",
+        "impact": "Number of selectable processes and their Activity Day rules differ.",
+        "question": "Which Contact Process values does the dropdown offer?",
+        "candidate": "",
+        "resolution": "Contact Process dropdown offers both Service Follow-up (SERVICE_FOLLOW_UP) and Appointment Confirmation (APPOINTMENT_CONFIRMATION) per tb_m_act_contact_process, API-006, CMP-017, API-002 enum. DR statement 'populated as Service Follow-up' is the default selected value on load for Periodic Maintenance, not the sole option."
+      },
+      {
+        "id": "CONFLICT-004",
+        "topic": "Initial-mode enablement of Service & Repair Inspection controls",
+        "sourceA": "dr-page Screen Mode Initial Mode (b): Repair/Inspection Code dropdowns, Mandatory checkboxes, Add Row and Delete Row are disabled",
+        "sourceB": "dr-page On-Load Enable/Disable (L166-171): Inspection Code, Contact Process, Channel, Activity Day enabled; Add/Delete/Save enabled per permissions; button-state table: Add/Delete enabled",
+        "impact": "Unclear whether TMT can add inspection rows on first load or must enter another mode first; and what enters Add Mode.",
+        "question": "Are the inspection grid controls enabled on initial load, and what action switches to Add Mode?",
+        "candidate": "CHK-18",
+        "resolution": "On first load Add Row, Delete Row icon, Save are ENABLED (subject to role). Existing rows: Repair/Inspection Code DISABLED, Description DISABLED, Mandatory checkbox ENABLED (toggle sets row status UPD); Contact Channel grid Contact Process, Channel, Activity Day ENABLED. Add Row (CMP-016 or CMP-020) appends a blank row with Status=ADD where Repair/Inspection Code is ENABLED and selectable."
+      },
+      {
+        "id": "CONFLICT-005",
+        "topic": "Activity Name and Customer Type fields",
+        "sourceA": "dr-page Validations (Frontend Check) and Item_Desc Save description: validate Activity Name (non-empty, max length) and Customer Type",
+        "sourceB": "item-desc UI_Components and API request: no Activity Name or Customer Type field exists",
+        "impact": "Unknown whether these inputs exist on the screen and what is sent on Save.",
+        "question": "Do Activity Name and Customer Type belong on this screen? If yes, specify type, length and mandatory.",
+        "candidate": "CHK-15",
+        "resolution": "Activity Name and Customer Type are NOT on this screen. Activity is fixed by Activity Type radio (PERIODIC_MAINTENANCE). No UI component, DB column in tb_t_act_activity_setup, or API-002 field exists. Mentions in DR frontend check and Save (CMP-022) are copy-paste boilerplate from WCRM010302; to be removed from the DR."
+      },
+      {
+        "id": "CONFLICT-006",
+        "topic": "Set Template button and template rules",
+        "sourceA": "dr-page Button Settings, Set Template Operation (L238-266) and ERR0024: Set Template button; SMS (Thai 70/English 160) and Email (subject, message) templates required before Save; message mentions Email/SMS/Line OA",
+        "sourceB": "item-desc: no Set Template component, event, or API; API Request has no template fields",
+        "impact": "Save cannot be completed for Email/SMS channels without knowing whether template capture is in scope and how it is persisted.",
+        "question": "Is Set Template in scope for this screen, and how are templates saved (API/fields)?",
+        "candidate": "CHK-03",
+        "resolution": "Set Template is OUT OF SCOPE for WCRM010301. Template maintenance is managed centrally via CareCenter/Template Master. The Set Template button, modal spec (SMS 70/160, Email subject/message, preview) and ERR0024 should be removed from the DR to align with Item_Desc, API_Details, Data_Map."
+      }
+    ],
+    "validations": [
+      {
+        "rule": "ON_Load: User attempts navigation with unsaved changes.",
+        "message": "Changes have been made. Do you wish to proceed?",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "ON_Load: Unable to retrieve data during page load.",
+        "message": "Unable to retrieve data during page load.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: Item value is not selected for one or more Service and repair Inspection Item rows.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: Same Service and repair Inspection Item exists in multiple rows.",
+        "message": "Duplicate record exists.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Action (Delete Icon): User clicks Delete icon for Service and repair Inspection Item or Contact Channel Details row.",
+        "message": "Are you sure to delete data?",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: User clicks Save without changes to the configuration.",
+        "message": "No changes to save.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: Setup configuration saved successfully.",
+        "message": "Record saved successfully.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: Template is not selected for Email/SMS/Line OA.",
+        "message": "Template is required for {channel}.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: User clicks Save button.",
+        "message": "Do you wish to save changes?",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Contact Process: Contact Process is blank.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Channel: Channel is blank.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Activity Day: Activity Day is blank.",
+        "message": "{field} is required.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: Duplicate Contact Process and Channel combination exists.",
+        "message": "Duplicate record exists.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Activity Day: Non-numeric value entered.",
+        "message": "Invalid numeric value.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Activity Day: Activity Day outside allowed range.",
+        "message": "{field} must be between {min} and {max}.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/ Tab-out Activity Day: Activity Day exceeds allowed length.",
+        "message": "{field} must not exceed {max} characters.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: System exception occurred while retrieving screen data, database connection failure, API service unavailable, or unexpected server-side error.",
+        "message": "An unexpected error occurred, please contact administrator.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save: The selected Repair/Inspection record is currently being used in one or more Dealer Activity Setup records. Records that are in use cannot be deleted.",
+        "message": "Repair/Inspection Code is currently in use and cannot be deleted.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "ON_Load: Multiple activity configurations found for the specified Activity Type in TMT.",
+        "message": "Multiple activity records found for specified Activity Type in TMT.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "ON_Load: No activity configuration exists for the specified Activity Type in TMT.",
+        "message": "No activity configured yet for specified Activity Type in TMT.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/Update: Activity Day is outside the allowed range for Contact Process \"Service Follow-up\".",
+        "message": "Invalid Activity Day.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Save/Update: No active Repair/Inspection item exists in the Service & Repair Inspection grid.",
+        "message": "Repair/Inspection code is required.",
+        "source": "dr-page:Validation Rules (Logging Message)"
+      },
+      {
+        "rule": "Activity name: The Activity Name must not be empty and must follow maximum length constraints.",
+        "message": "",
+        "source": "dr-page:Validations (Frontend Check)"
+      },
+      {
+        "rule": "Inspection selection: At least one inspection item must be selected.",
+        "message": "",
+        "source": "dr-page:Validations (Frontend Check)"
+      },
+      {
+        "rule": "Channel: Channel selection is mandatory for each row.",
+        "message": "",
+        "source": "dr-page:Validations (Frontend Check)"
+      },
+      {
+        "rule": "Service Follow-up: Activity Day is an editable textbox on selection of “Service Follow-up” Contact Process that allows users to enter a value between -30 and 30. The field is blank by default.",
+        "message": "",
+        "source": "dr-page:Validations (Frontend Check)"
+      },
+      {
+        "rule": "Activity day: Activity Day must be a mandatory and should have valid numeric value max digit 2 and Range -30",
+        "message": "",
+        "source": "dr-page:Validations (Frontend Check)"
+      },
+      {
+        "rule": "At least one Contact Process record must be configured.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Contact Process is mandatory for each row.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Channel is mandatory for each row.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Activity Day is mandatory and cannot be blank.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Duplicate Contact Process + Channel combinations are not allowed.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Activity Day must contain numeric values only.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Activity Day must be within the configured minimum and maximum range defined in the backend.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "System should display appropriate validation messages when any validation rule fails.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Records with validation errors should not be saved until all errors are resolved.",
+        "message": "",
+        "source": "dr-page:Submit Validations (Business Validations)"
+      },
+      {
+        "rule": "Periodic Maintenance is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Repair/Inspection Code is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Description is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Description max length 255",
+        "message": "",
+        "source": "item-desc:UI_Components:length"
+      },
+      {
+        "rule": "Contact Process is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Channel is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Activity Day is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "Activity Day max length 5",
+        "message": "",
+        "source": "item-desc:UI_Components:length"
+      },
+      {
+        "rule": "Save is mandatory",
+        "message": "",
+        "source": "item-desc:UI_Components:mandatory"
+      },
+      {
+        "rule": "User clicks Save to store configuration",
+        "message": "Validation failed, mandatory fields missing or error occurred during saving",
+        "source": "item-desc:UI_Events:EVT_WCRM010301_09"
+      },
+      {
+        "rule": "User opens the created activity by TMT then Radio button will be disabled and Activity Type cannot be changed",
+        "message": "Validation failed, mandatory fields missing or error occurred during saving",
+        "source": "item-desc:UI_Events:EVT_WCRM010301_10"
+      }
+    ],
+    "candidateCount": 31,
+    "candidateIds": [
+      "CHK-01",
+      "CHK-02",
+      "CHK-03",
+      "CHK-04",
+      "CHK-05",
+      "CHK-06",
+      "CHK-07",
+      "CHK-08",
+      "CHK-09",
+      "CHK-10",
+      "CHK-11",
+      "CHK-12",
+      "CHK-13",
+      "CHK-14",
+      "CHK-15",
+      "CHK-16",
+      "CHK-17",
+      "CHK-18",
+      "CHK-19",
+      "CHK-20",
+      "CHK-21",
+      "CHK-22",
+      "CHK-23",
+      "CHK-24",
+      "CHK-25",
+      "CHK-26",
+      "CHK-27",
+      "CHK-28",
+      "CHK-29",
+      "CHK-30",
+      "CHK-31"
+    ]
+  },
+  "agreement": {
+    "at": "2026-11-30T09:34:32.012Z",
+    "notes": null
+  }
+}

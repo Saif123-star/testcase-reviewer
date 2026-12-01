@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "testcase-reviewer",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.terminal.activateEnvironment": false
+  }
+}
