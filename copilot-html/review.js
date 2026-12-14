@@ -363,11 +363,34 @@ async function runReview({ cwd, directory, reportDirectory, runId, confluenceUrl
     if (stopReason !== "end_turn") return stopReason;
     signal.throwIfAborted();
     emit({ type: "phase", phase: "rendering" });
-    await runPython(cwd, signal, "Could not generate the validated PDF", "review_artifacts.py",
-        "finalize", "--workspace-root", directory, "--function-key", functionKey);
+    await runPython(cwd, signal, "Could not generate the validated PDF and workbook", "review_artifacts.py",
+        "finalize", "--workspace-root", directory, "--function-key", functionKey,
+        "--reviewed-xlsx", stagedWorkbook);
     await fs.mkdir(reportDirectory, { recursive: true });
-    await fs.copyFile(path.join(artifactDir, "report.pdf"), path.join(reportDirectory, `${runId}.pdf`), constants.COPYFILE_EXCL);
-    emit({ type: "report", functionKey, title: metadata.title, url: `/reports/${runId}/preview`, downloadUrl: `/reports/${runId}/download` });
+    const reportPdf = path.join(reportDirectory, `${runId}.pdf`);
+    const reportWorkbook = path.join(reportDirectory, `${runId}.xlsx`);
+    const reportWorkbookPreview = path.join(reportDirectory, `${runId}.json`);
+    try {
+        await fs.copyFile(path.join(artifactDir, "report.pdf"), reportPdf, constants.COPYFILE_EXCL);
+        await fs.copyFile(path.join(artifactDir, "reviewed_testcases_with_remarks.xlsx"), reportWorkbook, constants.COPYFILE_EXCL);
+        await fs.copyFile(path.join(artifactDir, "workbook_preview.json"), reportWorkbookPreview, constants.COPYFILE_EXCL);
+    } catch (error) {
+        await Promise.all([
+            fs.rm(reportPdf, { force: true }),
+            fs.rm(reportWorkbook, { force: true }),
+            fs.rm(reportWorkbookPreview, { force: true })
+        ]);
+        throw error;
+    }
+    emit({
+        type: "report",
+        functionKey,
+        title: metadata.title,
+        url: `/reports/${runId}/preview`,
+        downloadUrl: `/reports/${runId}/download`,
+        workbookUrl: `/reports/${runId}/workbook`,
+        workbookPreviewUrl: `/reports/${runId}/workbook-preview`
+    });
     return stopReason;
 }
 

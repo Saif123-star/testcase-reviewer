@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import copy
 import json
 import re
 import shutil
@@ -18,6 +19,8 @@ from xml.sax.saxutils import escape
 FUNCTION_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 GAP_SEVERITIES = {"Critical", "High", "Medium", "Low", "Info"}
 COVERAGE_STATUSES = {"covered", "partial", "missing", "not_testable"}
+REMARKS_WORKBOOK_NAME = "reviewed_testcases_with_remarks.xlsx"
+WORKBOOK_PREVIEW_NAME = "workbook_preview.json"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -185,6 +188,8 @@ def stage_inputs(
         artifact_dir / "grill.json",
         artifact_dir / "gap_report.json",
         artifact_dir / "report.pdf",
+        artifact_dir / REMARKS_WORKBOOK_NAME,
+        artifact_dir / WORKBOOK_PREVIEW_NAME,
     )
     existing = [path for path in managed_paths if path.exists()]
     if existing and not overwrite:
@@ -198,7 +203,12 @@ def stage_inputs(
     if overwrite and dr_dir.exists():
         shutil.rmtree(dr_dir)
     if overwrite:
-        for stale_report in (artifact_dir / "gap_report.json", artifact_dir / "report.pdf"):
+        for stale_report in (
+            artifact_dir / "gap_report.json",
+            artifact_dir / "report.pdf",
+            artifact_dir / REMARKS_WORKBOOK_NAME,
+            artifact_dir / WORKBOOK_PREVIEW_NAME,
+        ):
             if stale_report.is_file():
                 stale_report.unlink()
     shutil.copytree(raw_dir, dr_dir, dirs_exist_ok=True)
@@ -541,10 +551,101 @@ def render_pdf(payload: dict[str, Any], output_path: Path) -> None:
     document.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
-def finalize_report(workspace_root: Path, function_key: str) -> Path:
+def create_remarks_workbook(
+    reviewed_xlsx: Path,
+    payload: dict[str, Any],
+    output_path: Path,
+) -> Path:
+    if not reviewed_xlsx.is_file() or reviewed_xlsx.suffix.lower() != ".xlsx":
+        raise ValueError(f"Reviewed testcase workbook must be an existing .xlsx file: {reviewed_xlsx}")
+
+    recommendations: dict[str, list[str]] = {}
+    for gap in payload["gaps"]:
+        recommendation = gap["recommendation"]
+        for case_id in gap["affected_testcase_ids"]:
+            case_recommendations = recommendations.setdefault(case_id.strip(), [])
+            if recommendation not in case_recommendations:
+                case_recommendations.append(recommendation)
+
+    load_workbook = require_openpyxl()
+    from openpyxl.styles import Alignment
+    from openpyxl.utils import get_column_letter
+
+    workbook = load_workbook(reviewed_xlsx)
+    annotated_sheets = 0
+    try:
+        for worksheet in workbook.worksheets:
+            header_row = None
+            headers: tuple[Any, ...] = ()
+            for row_number, values in enumerate(worksheet.iter_rows(values_only=True), start=1):
+                if any(value is not None for value in values):
+                    header_row = row_number
+                    headers = values
+                    break
+            if header_row is None:
+                continue
+
+            testcase_id_column = next(
+                (
+                    column
+                    for column, value in enumerate(headers, start=1)
+                    if re.sub(r"[^a-z]", "", str(value).strip().lower())
+                    in {"testcaseid", "testtraceabilityid"}
+                ),
+                None,
+            )
+            if testcase_id_column is None:
+                continue
+
+            remarks_column = worksheet.max_column + 1
+            header = worksheet.cell(header_row, remarks_column)
+            source_header = worksheet.cell(header_row, remarks_column - 1) if remarks_column > 1 else None
+            if source_header is not None and source_header.has_style:
+                header._style = copy(source_header._style)
+            header.value = "Remarks"
+
+            for row_number in range(header_row + 1, worksheet.max_row + 1):
+                testcase_id = worksheet.cell(row_number, testcase_id_column).value
+                remark = ""
+                if testcase_id is not None:
+                    case_recommendations = recommendations.get(str(testcase_id).strip(), [])
+                    remark = "\n".join(case_recommendations)
+
+                cell = worksheet.cell(row_number, remarks_column)
+                source_cell = worksheet.cell(row_number, remarks_column - 1) if remarks_column > 1 else None
+                if source_cell is not None and source_cell.has_style:
+                    cell._style = copy(source_cell._style)
+                cell.value = remark
+                alignment = copy(cell.alignment)
+                alignment.wrap_text = True
+                alignment.vertical = "top"
+                cell.alignment = alignment
+
+            worksheet.column_dimensions[get_column_letter(remarks_column)].width = 48
+            annotated_sheets += 1
+
+        if not annotated_sheets:
+            raise ValueError(
+                "The reviewed workbook has no worksheet with a recognized Test Case ID or "
+                "Test Traceability Id column; cannot add testcase recommendations."
+            )
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        workbook.save(output_path)
+    finally:
+        workbook.close()
+    return output_path
+
+
+def finalize_report(
+    workspace_root: Path,
+    function_key: str,
+    reviewed_xlsx: Path | None = None,
+) -> Path:
     key = safe_function_key(function_key)
     run_dir = workspace_root.resolve() / key
     input_path = run_dir / "input" / "reviewed_testcases.json"
+    workbook_path = reviewed_xlsx or run_dir / "input" / "reviewed_testcases.xlsx"
     report_path = run_dir / "artifact" / "gap_report.json"
     if not input_path.is_file():
         raise FileNotFoundError(f"Staged testcase data not found: {input_path}")
@@ -569,10 +670,18 @@ def finalize_report(workspace_root: Path, function_key: str) -> Path:
         workbook_data["testcase_count"],
         set(workbook_data["testcase_ids"]),
     )
+    if not workbook_path.is_file():
+        raise FileNotFoundError(f"Reviewed testcase workbook not found: {workbook_path}")
     pdf_path = run_dir / "artifact" / "report.pdf"
     render_pdf(payload, pdf_path)
     if not pdf_path.is_file() or pdf_path.stat().st_size < 5 or not pdf_path.read_bytes().startswith(b"%PDF-"):
         raise RuntimeError(f"PDF generation did not produce a valid PDF: {pdf_path}")
+    workbook_output_path = create_remarks_workbook(
+        workbook_path,
+        payload,
+        run_dir / "artifact" / REMARKS_WORKBOOK_NAME,
+    )
+    write_json(run_dir / "artifact" / WORKBOOK_PREVIEW_NAME, parse_workbook(workbook_output_path))
     write_json(report_path, payload)
     return pdf_path
 
@@ -620,9 +729,14 @@ def main(argv: list[str] | None = None) -> int:
     fetch.add_argument("--workspace-root", type=Path, default=PROJECT_ROOT)
     fetch.add_argument("--overwrite", action="store_true")
 
-    finalize = subparsers.add_parser("finalize", help="Validate the gap JSON and render artifact/report.pdf.")
+    finalize = subparsers.add_parser("finalize", help="Validate the gap JSON and render the PDF and remarks workbook.")
     finalize.add_argument("--function-key", required=True)
     finalize.add_argument("--workspace-root", type=Path, default=PROJECT_ROOT)
+    finalize.add_argument(
+        "--reviewed-xlsx",
+        type=Path,
+        help="Original reviewed workbook; defaults to <function-key>\\input\\reviewed_testcases.xlsx.",
+    )
 
     extract = subparsers.add_parser("extract-workbook", help="Read a reviewed workbook into JSON without modifying it.")
     extract.add_argument("workbook", type=Path)
@@ -657,8 +771,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "extract-workbook":
             write_json(args.out, parse_workbook(args.workbook))
         else:
-            report = finalize_report(args.workspace_root, args.function_key)
+            report = finalize_report(args.workspace_root, args.function_key, args.reviewed_xlsx)
             print(f"Generated testcase gap report: {report}")
+            print(f"Generated testcase workbook with remarks: {report.parent / REMARKS_WORKBOOK_NAME}")
     except (FileNotFoundError, FileExistsError, ValueError, RuntimeError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

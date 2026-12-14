@@ -1,6 +1,6 @@
 ---
 name: grill-ui-requirement
-description: After feature:fetch, analyse raw/digest.md, cross-check the DR sources, and grill the developer on conflicts and gaps in logic and validation until they explicitly agree. Use when the user says grill me, review requirements, or after feature:fetch.
+description: After the requirements fetch, analyse raw/digest.md, cross-check the DR sources, and grill the developer on conflicts and gaps in logic and validation until they explicitly agree. Use when the user says grill me, review requirements, or after the requirements fetch.
 argument-hint: "[function key]"
 ---
 
@@ -16,7 +16,7 @@ When invoked by the local `UI Baseline Analyst` with `MODE=GRILL_ONLY`, use this
 
 ## Inputs, in this order and nothing more
 
-1. The `npm run feature:fetch` console summary (it states whether the sources changed since the grill was built).
+1. The `python scripts/requirements_workflow.py fetch` console summary (it states whether the sources changed since the grill was built).
 2. `raw/digest.md`, once and in full:
 
    | § | Contents | Use it for |
@@ -34,8 +34,7 @@ When invoked by the local `UI Baseline Analyst` with `MODE=GRILL_ONLY`, use this
    | 10 | Read map: line ranges in `raw/` | Targeted reads only |
 
 3. Each raw UX image listed in §7, viewed once. Screens are only the mockups under **UX Design**; several mockups are separate tasks (`UX-001`…). Do not assume two images match because their titles match.
-4. Figma evidence is optional during the grill and is used only when the analyst was given `FIGMA_LINK=<url>` and the scripted snapshot succeeded. Then view `raw/figma/<node>.png` once next to the UX image and open `raw/figma/inventory.md` only to confirm a node or label. If no link was supplied, do not call Figma MCP and ignore any existing snapshot. If the supplied link is unreachable, continue with raw UX images; do not call `get_screenshot` as a fallback.
-5. A `raw/` line range from §10, only to confirm a candidate or to quote evidence.
+4. A `raw/` line range from §10, only to confirm a candidate or to quote evidence. The local testcase-review workflow uses attached UX images, not Figma or cached Figma screenshots.
 
 ## Required workbook gate
 
@@ -49,13 +48,13 @@ Complete all five comparisons. No source is authoritative unless the source or p
 
 | Comparison | Compare | Digest |
 |---|---|---|
-| `dr_vs_ux` | Visible fields, labels, defaults versus sample values, required markers, sections, buttons, messages, and destinations, between the DR and each UX image (and the Figma frame when opted in and available) | §7 against §1 and §6 |
+| `dr_vs_ux` | Visible fields, labels, defaults versus sample values, required markers, sections, buttons, messages, and destinations, between the DR and each UX image | §7 against §1 and §6 |
 | `dr_vs_item_desc` | Fields, control types, mandatory flags, defaults, actions/events, and event outcomes | §6 against §1 and §2 |
 | `api_map_vs_data_map` | API ids, operation names, event associations, request/response fields, and data mappings | §5 and §9 |
 | `rules_vs_workbook` | DR validation and business rules against mandatory flags, lengths, formats, messages, and event behavior | §6, §3, §4 against §1 and §2 |
 | `flow_consistency` | Screen modes, the button-state matrix, post-conditions, and event success/failure paths against each other | §6 and §2 |
 
-With an opted-in, successful Figma snapshot, §9 `dr_vs_ux` also lists requirements missing from the design, labels that differ (typos included), required markers (`*`) against mandatory flags, design text with no source, and hidden layers that may be unspecified states. Without one, perform the UX-image comparison from the raw attachments and state that Figma-specific checks were unavailable; do not treat stale snapshot candidates as current evidence. `dr_vs_ux` and `flow_consistency` still need your own reading; the candidates only cover what can be matched mechanically. Settle every applicable `CHK-NN` as exactly one of:
+`dr_vs_ux` and `flow_consistency` need your own reading; the candidates only cover what can be matched mechanically. Settle every applicable `CHK-NN` as exactly one of:
 
 - **conflict**: two sources disagree, or one source is ambiguous in a way that changes behavior;
 - **gap**: no source states an applicable fact needed by the feature. Classify its impact before asking: a material business, integration, security, or data-integrity decision is blocking; optional technical detail stays nonblocking. An unstated max length or generic failure path is not automatically a blocker;
@@ -63,12 +62,12 @@ With an opted-in, successful Figma snapshot, §9 `dr_vs_ux` also lists requireme
 
 Keep explicit business guardrails such as mandatory items, permissions, and uniqueness even when exercised negatively. Do not expand the grill into a generic technical failure catalogue. Report confirmed business journeys and unresolved business rules separately from technical edge-case completeness; do not infer business coverage from counts of validation or failure checks.
 
-Persist every digest candidate disposition in `grill.json`; chat-only classifications do not count as reviewed. Use `feature:grill`:
+Persist every digest candidate disposition in `grill.json`; chat-only classifications do not count as reviewed. Use the `grill` subcommand:
 
 ```bash
-npm run feature:grill -- <KEY> --candidate CHK-01 --disposition conflict --conflict-id CONFLICT-001
-npm run feature:grill -- <KEY> --candidate CHK-02 --disposition gap --question "<missing fact>" --blocking false --rationale "<why this is nonblocking>"
-npm run feature:grill -- <KEY> --candidate CHK-03 --disposition dismissed --rationale "<why this is not a real difference>"
+python scripts/requirements_workflow.py grill <KEY> --candidate CHK-01 --disposition conflict --conflict-id CONFLICT-001
+python scripts/requirements_workflow.py grill <KEY> --candidate CHK-02 --disposition gap --question "<missing fact>" --blocking false --rationale "<why this is nonblocking>"
+python scripts/requirements_workflow.py grill <KEY> --candidate CHK-03 --disposition dismissed --rationale "<why this is not a real difference>"
 ```
 
 For a candidate classified as a conflict, link the conflict record that contains both source claims. For a gap, record its question, blocking classification, and impact rationale; a gap the developer leaves open is carried to the contract's `openQuestions`. For a dismissed candidate, record a concise evidence-based reason. The validator requires exactly one valid disposition for every candidate ID in the latest fetched digest before the grill can be agreed.
@@ -93,10 +92,8 @@ Add every conflict to `grill.json` in one edit: replace `"conflicts": []` (or ap
 Do not record a gap as a conflict. Record all candidate dispositions, then mark only the comparisons you completed:
 
 ```bash
-npm run feature:grill -- <KEY> --checked all
+python scripts/requirements_workflow.py grill <KEY> --checked all
 ```
-
-If the developer supplies a Figma link that the DR lacks, record the answer with `--decision`, then add `{ "url", "fileKey", "nodeId", "source": "developer-decision-NNN" }` to `identified.figma` and run `npm run feature:figma -- <KEY>` to snapshot it. Do not look a link up yourself.
 
 ## 3. Present the register
 
@@ -118,10 +115,10 @@ Lead with the confirmed main journey, valid variants, saved results, and downstr
 Nonblocking: UI name-length limits are unstated; DB lengths alone do not define UI validation. No invented limit.
 
 Dismissed: CHK-03 (DR states the rule is conditional on Request Type) · CHK-07 (…)
-Missing: no Figma link (blocks screen generation).
+Missing: no mockup for the confirmation screen.
 ```
 
-Call out unresolved conflicts, missing evidence (`missing`, an empty objective, no Item_Desc, no UX Design mockup, no Figma link or node id), and decisions that would block implementation. A missing Figma link or snapshot does not block the grill or screen generation when raw UX images are available; Figma is then recorded as not provided and downstream agents skip it.
+Call out unresolved conflicts, missing evidence (`missing`, an empty objective, or a missing UX Design mockup), and decisions that would block implementation.
 
 ## 4. Ask: one structured question form
 
@@ -135,8 +132,8 @@ If there are no conflicts or blocking gaps, do not ask for a confirmation round.
 ## 5. Apply only what the developer stated
 
 ```bash
-npm run feature:grill -- <KEY> --resolve CONFLICT-001 --answer "<exact answer>" [--resolve … --answer …]
-npm run feature:grill -- <KEY> --decision "<gap question>" --answer "<exact answer>" [--decision … --answer …]
+python scripts/requirements_workflow.py grill <KEY> --resolve CONFLICT-001 --answer "<exact answer>" [--resolve … --answer …]
+python scripts/requirements_workflow.py grill <KEY> --decision "<gap question>" --answer "<exact answer>" [--decision … --answer …]
 ```
 
 - A scope correction (add or remove a field, action, API, or validation) is a `--decision` whose question names the correction; do not edit the extracted lists.
@@ -145,7 +142,7 @@ npm run feature:grill -- <KEY> --decision "<gap question>" --answer "<exact answ
 
 ## 6. Completion
 
-When every review is checked, every digest candidate has exactly one disposition, and every recorded conflict and developer decision has an answer, `feature:grill` sets status to `agreed` automatically. A classified gap may remain open and must be carried into the contract; do not treat a documented gap as a conflict resolution. Do not ask for final approval, an approver name, or agreement notes. Record any product change as a specific conflict resolution or developer decision before completion. If the developer explicitly rejects the requirements, record the reason with `npm run feature:grill -- <KEY> --reject --reason "<their reason>"` and stop.
+When every review is checked, every digest candidate has exactly one disposition, and every recorded conflict and developer decision has an answer, the `grill` command sets status to `agreed` automatically. A nonblocking gap may remain open; do not treat a documented gap as a conflict resolution. Do not ask for final approval, an approver name, or agreement notes. Record any product change as a specific conflict resolution or developer decision before completion. If the developer explicitly rejects the requirements, record the reason with `python scripts/requirements_workflow.py grill <KEY> --reject --reason "<their reason>"` and stop.
 
 Then use `analyze-ui-requirement` to write the contract. Carry every unresolved item into it; completion does not silently resolve conflicting evidence.
 

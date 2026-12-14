@@ -333,6 +333,23 @@
       }
 
       .form-footer,
+      #extra-review-pairs, #batch-results {
+        display: grid;
+        gap: 16px;
+      }
+
+      .batch-pair {
+        min-inline-size: 0;
+      }
+
+      .batch-pair [data-remove-pair], .batch-answer-actions {
+        margin-top: 12px;
+      }
+
+      .batch-question-fields > * + * {
+        margin-top: 12px;
+      }
+
       .actions {
         display: flex;
         align-items: center;
@@ -689,7 +706,7 @@
         overflow: auto;
       }
 
-      #pdf-page canvas {
+      #pdf-page img {
         display: block;
         width: min(100%, 760px);
         height: auto;
@@ -697,6 +714,104 @@
         border: 1px solid #d5deec;
         background: #fff;
         box-shadow: 0 4px 16px rgb(26 47 86 / 10%);
+      }
+
+      .workbook-preview {
+        margin-top: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fff;
+      }
+
+      .workbook-toolbar {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        background: #f9fbfe;
+      }
+
+      .workbook-sheet-control {
+        display: grid;
+        gap: 5px;
+        min-width: min(240px, 100%);
+        color: var(--ink-muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .workbook-sheet-control select {
+        min-height: 36px;
+        padding: 0 9px;
+        border: 1px solid #c9d4e5;
+        border-radius: 7px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .workbook-page-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .workbook-page-controls button {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+
+      #workbook-page-label {
+        color: var(--ink-muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #workbook-preview-message:not(:empty) {
+        padding: 10px 12px;
+      }
+
+      .workbook-table-region {
+        max-height: 62vh;
+        overflow: auto;
+      }
+
+      .workbook-table {
+        width: max-content;
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .workbook-table th,
+      .workbook-table td {
+        max-width: 420px;
+        padding: 8px 10px;
+        border-right: 1px solid #e3e9f1;
+        border-bottom: 1px solid #e3e9f1;
+        text-align: left;
+        vertical-align: top;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .workbook-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f1f5fb;
+        color: #23395e;
+        font-weight: 700;
+      }
+
+      .workbook-table tbody tr:nth-child(even) {
+        background: #fafbfd;
       }
 
       [hidden] {
@@ -769,6 +884,21 @@
         </ol>
       </nav>
 
+      <template id="review-pair-template">
+        <fieldset class="evidence-card batch-pair">
+          <legend></legend>
+          <div class="setup-grid">
+            <label class="field">Confluence DR URL
+              <input type="url" placeholder="https://your-site.atlassian.net/wiki/spaces/..." autocomplete="url" required>
+            </label>
+            <label class="field">Reviewed testcase workbook (.xlsx)
+              <input type="file" accept=".xlsx" aria-describedby="workbook-hint" required>
+            </label>
+          </div>
+          <button type="button" class="secondary-button" data-remove-pair>Remove review</button>
+        </fieldset>
+      </template>
+
       <form id="agent-form" class="panel form-panel">
         <div class="section-heading">
           <div>
@@ -799,6 +929,11 @@
           </div>
         </div>
 
+        <div id="extra-review-pairs" hidden></div>
+        <div id="batch-input-actions" class="actions" hidden>
+          <button id="add-review-pair" class="secondary-button" type="button">Add another review</button>
+        </div>
+
         <details class="field">
           <summary class="context-summary">Additional instructions (optional)</summary>
           <textarea id="additional-context" name="additionalContext" maxlength="8000"
@@ -816,6 +951,20 @@
       </form>
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="batch-results" aria-label="Batch reviews" hidden></section>
+      <template id="batch-result-template">
+        <article class="panel form-panel batch-result">
+          <h2></h2>
+          <p class="status" role="status"></p>
+          <form class="batch-questions" hidden>
+            <div class="batch-question-fields"></div>
+            <div class="actions batch-answer-actions"></div>
+            <p class="status" data-kind="error" role="alert"></p>
+          </form>
+          <div class="actions batch-report-links" hidden></div>
+        </article>
+      </template>
 
       <form id="question-panel" class="panel form-panel question-panel" aria-labelledby="question-title" hidden>
         <h2 id="question-title">Questions from Copilot</h2>
@@ -872,7 +1021,7 @@
       <section id="report-panel" class="panel form-panel report-panel" aria-labelledby="report-title" hidden>
         <div class="section-heading">
           <div>
-            <span class="badge badge-ready">PDF ready</span>
+            <span class="badge badge-ready">Reports ready</span>
             <h2 id="report-title" tabindex="-1">Testcase gap report</h2>
             <p id="report-description" class="section-description"></p>
           </div>
@@ -882,6 +1031,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
               Download PDF
             </a>
+            <button id="workbook-preview-toggle" class="secondary-button" type="button" aria-expanded="false">Preview Excel</button>
+            <a id="workbook-download" class="button-link secondary-button" download>Download Excel with remarks</a>
           </div>
         </div>
         <div class="pdf-preview" role="region" aria-label="Testcase gap report PDF preview">
@@ -893,6 +1044,26 @@
           <p id="pdf-preview-message" class="status" role="status"></p>
           <div id="pdf-page"></div>
         </div>
+        <section id="workbook-preview" class="workbook-preview" aria-label="Excel workbook preview" hidden>
+          <div class="workbook-toolbar">
+            <label class="workbook-sheet-control" for="workbook-sheet">
+              Worksheet
+              <select id="workbook-sheet"></select>
+            </label>
+            <div class="workbook-page-controls">
+              <button id="workbook-previous" class="secondary-button" type="button">Previous</button>
+              <span id="workbook-page-label" aria-live="polite"></span>
+              <button id="workbook-next" class="secondary-button" type="button">Next</button>
+            </div>
+          </div>
+          <p id="workbook-preview-message" class="status" role="status" aria-live="polite"></p>
+          <div class="workbook-table-region" role="region" aria-label="Workbook cells" tabindex="0">
+            <table class="workbook-table">
+              <thead><tr id="workbook-header"></tr></thead>
+              <tbody id="workbook-rows"></tbody>
+            </table>
+          </div>
+        </section>
       </section>
 
       <details id="result-panel" class="panel result-panel" hidden>
@@ -957,16 +1128,39 @@
       const reportDescription = document.querySelector("#report-description");
       const reportOpen = document.querySelector("#report-open");
       const reportDownload = document.querySelector("#report-download");
+      const workbookPreviewToggle = document.querySelector("#workbook-preview-toggle");
+      const workbookDownload = document.querySelector("#workbook-download");
+      const workbookPreview = document.querySelector("#workbook-preview");
+      const workbookSheet = document.querySelector("#workbook-sheet");
+      const workbookPrevious = document.querySelector("#workbook-previous");
+      const workbookNext = document.querySelector("#workbook-next");
+      const workbookPageLabel = document.querySelector("#workbook-page-label");
+      const workbookPreviewMessage = document.querySelector("#workbook-preview-message");
+      const workbookHeader = document.querySelector("#workbook-header");
+      const workbookRows = document.querySelector("#workbook-rows");
       const pdfToolbar = document.querySelector("#pdf-toolbar");
       const pdfPrevious = document.querySelector("#pdf-previous");
       const pdfNext = document.querySelector("#pdf-next");
       const pdfPageLabel = document.querySelector("#pdf-page-label");
       const pdfMessage = document.querySelector("#pdf-preview-message");
       const pdfPage = document.querySelector("#pdf-page");
+      const extraReviewPairs = document.querySelector("#extra-review-pairs");
+      const addReviewPair = document.querySelector("#add-review-pair");
+      const batchInputActions = document.querySelector("#batch-input-actions");
+      const pairTemplate = document.querySelector("#review-pair-template");
+      const batchResults = document.querySelector("#batch-results");
+      const batchResultTemplate = document.querySelector("#batch-result-template");
+      let maxBatchReviews = 1;
+      let activeBatch;
       const maxWorkbookBytes = 10 * 1024 * 1024;
+      const workbookPreviewPageSize = 50;
       const reviewAgent = "Review Testcase Gaps";
       let activeRun;
       let pdfView;
+      let workbookPreviewData;
+      let workbookPreviewUrl;
+      let workbookPreviewPage = 0;
+      let workbookPreviewGeneration = 0;
 
       function setStatus(message, kind = "info") {
         status.textContent = message;
@@ -978,7 +1172,7 @@
         const isReview = selected?.value === reviewAgent;
         progressSteps[0].closest("nav").hidden = !isReview;
         document.querySelector(".source-note").hidden = !isReview;
-        submitButton.textContent = isReview ? "Start review" : "Run agent";
+        updatePairInputs(isReview);
         if (isReview) {
           agentDescription.textContent = "Review the DR and UI images, resolve conflicts, then compare the uploaded workbook.";
           return;
@@ -1000,6 +1194,7 @@
             throw new Error("Restart the local runner and reload this page to enable the DR-and-images-only review.");
           }
 
+          maxBatchReviews = Math.min(3, Number(data.maxBatchReviews) || 1);
           agentSelect.replaceChildren();
           for (const agent of data.agents) {
             const option = document.createElement("option");
@@ -1052,7 +1247,7 @@
         return (field.enum ?? []).map((value, index) => ({ value, label: field.enumNames?.[index] ?? value }));
       }
 
-      function answerField(name, field, required, index) {
+      function answerField(name, field, required, index, container = questionFields) {
         const block = document.createElement("div");
         block.className = "field";
         const id = `answer-${index}`;
@@ -1120,8 +1315,21 @@
           read = () => control.value.trim() ? (numeric ? control.valueAsNumber : control.value) : undefined;
         }
         if (field.description) block.append(description);
-        questionFields.append(block);
+        container.append(block);
         return { control, read };
+      }
+
+      function permissionDetails(question) {
+        const toolCall = question.toolCall || {};
+        const details = [
+          toolCall.title && `Operation: ${toolCall.title}`,
+          toolCall.name && `Tool: ${toolCall.name}`,
+          toolCall.kind && `Category: ${toolCall.kind}`,
+          toolCall.rawInput !== undefined && `Requested input:\n${typeof toolCall.rawInput === "string"
+            ? toolCall.rawInput
+            : JSON.stringify(toolCall.rawInput, null, 2)}`
+        ].filter(Boolean);
+        return details.join("\n\n") || "Copilot did not supply additional operation details.";
       }
 
       function showQuestion(run) {
@@ -1151,16 +1359,7 @@
         permissionOperation.hidden = !isPermission;
         questionFields.hidden = isPermission;
         if (isPermission) {
-          const toolCall = question.toolCall || {};
-          const details = [
-            toolCall.title && `Operation: ${toolCall.title}`,
-            toolCall.name && `Tool: ${toolCall.name}`,
-            toolCall.kind && `Category: ${toolCall.kind}`,
-            toolCall.rawInput !== undefined && `Requested input:\n${typeof toolCall.rawInput === "string"
-              ? toolCall.rawInput
-              : JSON.stringify(toolCall.rawInput, null, 2)}`
-          ].filter(Boolean);
-          permissionOperation.textContent = details.join("\n\n") || "Copilot did not supply additional operation details.";
+          permissionOperation.textContent = permissionDetails(question);
           question.options.forEach(option => {
             const button = document.createElement("button");
             button.type = "button";
@@ -1268,10 +1467,20 @@
               ? `Checking the DR against ${event.imageCount} UI ${event.imageCount === 1 ? "image" : "images"}.`
               : "Checking the DR. No UI images were found on the page."}`);
             break;
+          case "planning-comparison":
+            setStep("report");
+            runState.textContent = "Preparing comparison";
+            setStatus("Checking your decisions and grouping requirements for the three agents.");
+            break;
           case "comparing":
             setStep("report");
             runState.textContent = "Comparing testcases";
-            setStatus("Checking your decisions and comparing the uploaded testcases with the DR and UI evidence.");
+            if (event.parallel) {
+              const states = activeRun?.workerStates ?? {};
+              setStatus([1, 2, 3].map(number => `Agent ${number} ${states[number] ?? "waiting"}`).join(" · "));
+            } else {
+              setStatus("Checking your decisions and comparing the uploaded testcases with the DR and UI evidence.");
+            }
             break;
           case "rendering":
             runState.textContent = "Preparing PDF";
@@ -1392,7 +1601,7 @@
 
       function updatePdfButtons(view) {
         pdfPrevious.disabled = view.busy || view.page <= 1;
-        pdfNext.disabled = view.busy || view.page >= view.document.numPages;
+        pdfNext.disabled = view.busy || view.page >= view.pageCount;
       }
 
       function pdfError(error) {
@@ -1406,20 +1615,15 @@
         pdfMessage.dataset.kind = "info";
         pdfMessage.textContent = "Rendering PDF page...";
         try {
-          const page = await view.document.getPage(pageNumber);
-          if (pdfView !== view) return;
-          const viewport = page.getViewport({ scale: 1.75 });
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.ceil(viewport.width);
-          canvas.height = Math.ceil(viewport.height);
-          canvas.setAttribute("role", "img");
-          canvas.setAttribute("aria-label", `Report page ${pageNumber} of ${view.document.numPages}`);
-          await page.render({ canvas, viewport }).promise;
+          const image = new Image();
+          image.alt = `Report page ${pageNumber} of ${view.pageCount}`;
+          image.src = `${view.url}/${pageNumber}`;
+          await image.decode();
           if (pdfView !== view) return;
           view.page = pageNumber;
-          pdfPage.replaceChildren(canvas);
+          pdfPage.replaceChildren(image);
           pdfPage.scrollTop = 0;
-          pdfPageLabel.textContent = `Page ${pageNumber} of ${view.document.numPages}`;
+          pdfPageLabel.textContent = `Page ${pageNumber} of ${view.pageCount}`;
           pdfMessage.textContent = "";
           pdfToolbar.hidden = false;
         } catch (error) {
@@ -1431,20 +1635,16 @@
       }
 
       async function loadPdfPreview(url) {
-        const view = { page: 0 };
+        const view = { page: 0, url, controller: new AbortController() };
         pdfView = view;
         pdfMessage.dataset.kind = "info";
         pdfMessage.textContent = "Loading PDF preview...";
         try {
-          const pdf = await import("/pdf-assets/build/pdf.min.mjs");
-          if (pdfView !== view) return;
-          pdf.GlobalWorkerOptions.workerSrc = "/pdf-assets/build/pdf.worker.min.mjs";
-          view.loading = pdf.getDocument({
-            url,
-            standardFontDataUrl: "/pdf-assets/standard_fonts/",
-            wasmUrl: "/pdf-assets/wasm/"
-          });
-          view.document = await view.loading.promise;
+          const response = await fetch(url, { signal: view.controller.signal });
+          if (!response.ok) throw new Error(`Preview request failed (${response.status})`);
+          const { pageCount } = await response.json();
+          if (!Number.isSafeInteger(pageCount) || pageCount < 1) throw new Error("The report has no previewable pages");
+          view.pageCount = pageCount;
           if (pdfView === view) await renderPdfPage(view, 1);
         } catch (error) {
           if (pdfView === view) pdfError(error);
@@ -1453,9 +1653,86 @@
 
       function changePdfPage(offset) {
         const view = pdfView;
-        if (!view?.document || view.busy) return;
+        if (!view?.pageCount || view.busy) return;
         const page = view.page + offset;
-        if (page >= 1 && page <= view.document.numPages) renderPdfPage(view, page);
+        if (page >= 1 && page <= view.pageCount) renderPdfPage(view, page);
+      }
+
+      function renderWorkbookPage() {
+        const sheetName = workbookSheet.value;
+        const sheet = workbookPreviewData?.sheets?.[sheetName];
+        const headers = Array.isArray(sheet?.headers) ? sheet.headers : [];
+        const rows = Array.isArray(sheet?.rows) ? sheet.rows : [];
+        const start = workbookPreviewPage * workbookPreviewPageSize;
+        const pageRows = rows.slice(start, start + workbookPreviewPageSize);
+
+        workbookHeader.replaceChildren();
+        workbookRows.replaceChildren();
+        for (const header of headers) {
+          const cell = document.createElement("th");
+          cell.scope = "col";
+          cell.textContent = String(header);
+          workbookHeader.append(cell);
+        }
+        for (const row of pageRows) {
+          const rowElement = document.createElement("tr");
+          for (const header of headers) {
+            const cell = document.createElement("td");
+            const value = row?.[header];
+            cell.textContent = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+            rowElement.append(cell);
+          }
+          workbookRows.append(rowElement);
+        }
+
+        const end = Math.min(start + pageRows.length, rows.length);
+        workbookPageLabel.textContent = rows.length
+          ? `Rows ${start + 1}-${end} of ${rows.length}`
+          : "No data rows";
+        workbookPrevious.disabled = workbookPreviewPage === 0;
+        workbookNext.disabled = end >= rows.length;
+      }
+
+      async function toggleWorkbookPreview() {
+        if (!workbookPreview.hidden) {
+          workbookPreview.hidden = true;
+          workbookPreviewToggle.textContent = "Preview Excel";
+          workbookPreviewToggle.setAttribute("aria-expanded", "false");
+          return;
+        }
+        workbookPreview.hidden = false;
+        workbookPreviewToggle.textContent = "Hide Excel preview";
+        workbookPreviewToggle.setAttribute("aria-expanded", "true");
+        if (workbookPreviewData) return;
+
+        const generation = ++workbookPreviewGeneration;
+        workbookPreviewToggle.disabled = true;
+        workbookPreviewMessage.dataset.kind = "info";
+        workbookPreviewMessage.textContent = "Loading workbook preview...";
+        try {
+          const response = await fetch(workbookPreviewUrl, { credentials: "same-origin" });
+          if (!response.ok) throw new Error(`Workbook preview request failed (${response.status}).`);
+          const data = await response.json();
+          if (generation !== workbookPreviewGeneration) return;
+          const sheetNames = Object.keys(data?.sheets ?? {});
+          if (sheetNames.length === 0) throw new Error("The workbook preview contains no worksheets.");
+          workbookPreviewData = data;
+          workbookSheet.replaceChildren(...sheetNames.map(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            return option;
+          }));
+          workbookPreviewPage = 0;
+          renderWorkbookPage();
+          workbookPreviewMessage.textContent = `${data.testcase_count} testcase rows in ${sheetNames.length} worksheets.`;
+        } catch (error) {
+          if (generation !== workbookPreviewGeneration) return;
+          workbookPreviewMessage.dataset.kind = "error";
+          workbookPreviewMessage.textContent = `Could not load the Excel preview: ${error.message}`;
+        } finally {
+          if (generation === workbookPreviewGeneration) workbookPreviewToggle.disabled = false;
+        }
       }
 
       function showReport(event) {
@@ -1464,19 +1741,33 @@
           : `${event.functionKey} | ${event.title}`;
         reportOpen.href = event.url;
         reportDownload.href = event.downloadUrl;
+        workbookDownload.href = event.workbookUrl;
+        workbookPreviewUrl = event.workbookPreviewUrl;
         reportPanel.hidden = false;
-        loadPdfPreview(event.url);
+        loadPdfPreview(event.pdfPagesUrl);
         reportTitle.focus();
       }
 
       function resetReview() {
         reviewPanel.hidden = reportPanel.hidden = true;
-        const oldPdf = pdfView;
+        pdfView?.controller.abort();
         pdfView = undefined;
-        if (oldPdf?.loading) oldPdf.loading.destroy().catch(error => console.error("Could not close the PDF preview.", error));
         pdfToolbar.hidden = true;
         pdfPage.replaceChildren();
         pdfMessage.textContent = "";
+        workbookPreviewGeneration++;
+        workbookPreviewData = undefined;
+        workbookPreviewUrl = undefined;
+        workbookPreviewPage = 0;
+        workbookPreview.hidden = true;
+        workbookPreviewToggle.disabled = false;
+        workbookPreviewToggle.textContent = "Preview Excel";
+        workbookPreviewToggle.setAttribute("aria-expanded", "false");
+        workbookPreviewMessage.textContent = "";
+        workbookSheet.replaceChildren();
+        workbookHeader.replaceChildren();
+        workbookRows.replaceChildren();
+        workbookPageLabel.textContent = "";
         reviewCount.classList.remove("badge-ready");
         reviewAnswerError.textContent = "";
         reviewAnswers.removeAttribute("aria-invalid");
@@ -1498,9 +1789,19 @@
             errorsBlock.hidden = false;
             break;
           case "phase":
-            if (event.phase === "comparing") markReviewAnswersSubmitted(run);
+            if (["planning-comparison", "comparing"].includes(event.phase)) markReviewAnswersSubmitted(run);
             run.phase = event;
             if (!run.questions.length) showPhase(event);
+            break;
+          case "workers":
+            markReviewAnswersSubmitted(run);
+            run.workerStates ??= {};
+            for (const number of event.workers) run.workerStates[number] = "waiting";
+            if (!run.questions.length) showPhase(run.phase);
+            break;
+          case "worker":
+            run.workerStates[event.worker] = event.status === "needs-clarification" ? "needs clarification" : event.status;
+            if (!run.questions.length) showPhase(run.phase);
             break;
           case "model":
             run.selectedModel = event;
@@ -1546,7 +1847,7 @@
         }
       }
 
-      async function readRun(response, run) {
+      async function readRun(response, run, onEvent = handleRunEvent) {
         if (!response.headers.get("Content-Type")?.includes("application/x-ndjson") || !response.body) {
           throw new Error("The server is not running the interactive runner. Restart it and reload this page.");
         }
@@ -1560,7 +1861,7 @@
             const lines = buffer.split("\n");
             buffer = lines.pop();
             for (const line of lines) {
-              if (line) handleRunEvent(run, JSON.parse(line));
+              if (line) onEvent(run, JSON.parse(line));
             }
           }
           if (!run.finished || buffer.trim()) throw new Error("The runner disconnected before reporting a result.");
@@ -1570,7 +1871,12 @@
       }
 
       async function runAgent() {
-        if (activeRun || agentSelect.disabled) return;
+        if (activeRun || activeBatch || agentSelect.disabled) return;
+        if (!extraReviewPairs.hidden) {
+          await runBatch();
+          return;
+        }
+        batchResults.hidden = true;
         const file = workbookInput.files[0];
         if (!file) {
           setStatus("Choose a reviewed .xlsx workbook.", "error");
@@ -1585,7 +1891,7 @@
 
         const run = { agent: agentSelect.value, controller: new AbortController(), questions: [] };
         activeRun = run;
-        const inputs = [submitButton, clearButton, agentSelect, urlInput, workbookInput, additionalContext];
+        const inputs = [submitButton, clearButton, agentSelect, urlInput, workbookInput, additionalContext, addReviewPair];
         inputs.forEach(input => { input.disabled = true; });
         cancelButton.hidden = false;
         resultPanel.hidden = true;
@@ -1634,6 +1940,292 @@
         }
       }
 
+
+      function updatePairInputs(isReview) {
+        const pairs = [...extraReviewPairs.children];
+        extraReviewPairs.hidden = !isReview || !pairs.length;
+        batchInputActions.hidden = !isReview || maxBatchReviews < 2;
+        addReviewPair.disabled = pairs.length + 1 >= maxBatchReviews;
+        pairs.forEach((pair, index) => {
+          pair.disabled = !isReview;
+          pair.querySelector("legend").textContent = "Review " + (index + 2);
+        });
+        submitButton.textContent = !isReview ? "Run agent"
+          : extraReviewPairs.hidden ? "Start review" : "Start " + (pairs.length + 1) + " reviews";
+      }
+
+      function addBatchPair() {
+        const pair = pairTemplate.content.firstElementChild.cloneNode(true);
+        pair.querySelector("[data-remove-pair]").addEventListener("click", () => {
+          pair.remove();
+          updatePairInputs(true);
+          addReviewPair.focus();
+        });
+        extraReviewPairs.append(pair);
+        updatePairInputs(true);
+        pair.querySelector("input").focus();
+      }
+
+      function batchAction(label, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "secondary-button";
+        button.textContent = label;
+        button.addEventListener("click", action);
+        return button;
+      }
+
+      function showBatchQuestion(run) {
+        const question = run.questions[0];
+        const { form, fields, actions, error, state } = run.view;
+        form.hidden = !question;
+        form.onsubmit = null;
+        fields.replaceChildren();
+        actions.replaceChildren();
+        error.textContent = "";
+        if (!question) return;
+
+        async function send(action, extras) {
+          if (run.sending) return;
+          run.sending = true;
+          error.textContent = "";
+          const buttons = [...actions.querySelectorAll("button")];
+          buttons.forEach(button => { button.disabled = true; });
+          try {
+            await postAnswer(run, {
+              questionId: question.questionId, interactionId: question.interactionId, action, ...extras
+            });
+            if (run.questions[0] === question) {
+              run.questions.shift();
+              if (!run.reportReady && !run.finished) state.textContent = "Continuing review…";
+              showBatchQuestion(run);
+            }
+          } catch (failure) {
+            if (!run.controller.signal.aborted) error.textContent = failure.message;
+          } finally {
+            run.sending = false;
+            buttons.forEach(button => { button.disabled = false; });
+          }
+        }
+
+        const heading = document.createElement("h3");
+        fields.append(heading);
+        if (question.type === "permission") {
+          state.textContent = "Permission needed";
+          heading.textContent = question.message;
+          const operation = document.createElement("pre");
+          operation.className = "permission-operation";
+          operation.textContent = permissionDetails(question);
+          fields.append(operation);
+          for (const option of question.options) {
+            const label = option.name + (option.kind.endsWith("_always") ? " (remember this permission)" : "");
+            actions.append(batchAction(label, () => send("permission", { optionId: option.optionId })));
+          }
+          return;
+        }
+
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.className = "primary-button";
+        submit.textContent = "Submit answers";
+        actions.append(submit);
+        state.textContent = "Waiting for answers";
+        if (question.type === "review") {
+          heading.textContent = question.followUp ? "Clarify remaining decisions" : "Conflicts and decisions";
+          for (const item of question.register.questions) {
+            const decision = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = item.id + " · " + item.topic + " · " + item.question;
+            decision.append(summary);
+            for (const [label, value] of [
+              ["Source A", item.evidence_a], ["Source B", item.evidence_b], ["Impact", item.impact],
+              ["Previous answers", item.previous_answer]
+            ]) {
+              if (!value) continue;
+              const line = document.createElement("p");
+              const title = document.createElement("strong");
+              title.textContent = label + " ";
+              line.append(title, value);
+              decision.append(line);
+            }
+            fields.append(decision);
+          }
+          const label = document.createElement("label");
+          label.className = "field";
+          label.textContent = "Write your answer after each decision ID.";
+          const input = document.createElement("textarea");
+          input.required = true;
+          input.maxLength = 16000;
+          input.rows = Math.max(4, Math.min(12, question.register.questions.length + 2));
+          input.value = question.register.questions.map(item => item.id + ": ").join("\n");
+          label.append(input);
+          fields.append(label);
+          form.onsubmit = event => {
+            event.preventDefault();
+            send("accept", { content: { answers: input.value } });
+          };
+          return;
+        }
+
+        heading.textContent = question.message;
+        const definitions = Object.entries(question.schema.properties);
+        const required = new Set(question.schema.required ?? definitions.map(([name]) => name));
+        const controls = definitions.map(([name, field], index) => [
+          name, answerField(name, field, required.has(name), run.id + "-" + index, fields)
+        ]);
+        actions.append(batchAction("Skip questions", () => send("decline")));
+        form.onsubmit = event => {
+          event.preventDefault();
+          const content = Object.fromEntries(
+            controls.map(([name, field]) => [name, field.read()]).filter(([, value]) => value !== undefined)
+          );
+          send("accept", { content });
+        };
+      }
+
+      function handleBatchEvent(run, event) {
+        const { state, links } = run.view;
+        switch (event.type) {
+          case "start":
+            run.id = event.runId;
+            break;
+          case "phase":
+            if (!run.questions.length) {
+              state.textContent = ({
+                "fetching": "Fetching DR evidence…",
+                "selecting-model": "Assessing DR complexity…",
+                "reviewing": "Checking requirements…",
+                "comparing": "Comparing testcases…",
+                "rendering": "Preparing reports…"
+              })[event.phase] ?? "Reviewing…";
+            }
+            break;
+          case "review":
+            if (!event.questionId) break;
+            // Fall through for review decisions that require an answer.
+          case "question":
+          case "permission":
+            run.questions.push(event);
+            if (run.questions.length === 1) showBatchQuestion(run);
+            break;
+          case "report":
+            for (const [label, url, download] of [
+              ["Open PDF", event.url, false],
+              ["Download PDF", event.downloadUrl, true],
+              ["Download Excel with remarks", event.workbookUrl, true]
+            ]) {
+              const link = document.createElement("a");
+              link.className = "button-link secondary-button";
+              link.textContent = label;
+              link.href = url;
+              if (download) link.download = "";
+              else {
+                link.target = "_blank";
+                link.rel = "noopener";
+              }
+              links.append(link);
+            }
+            links.hidden = false;
+            run.reportReady = true;
+            state.textContent = "Report ready";
+            break;
+          case "done":
+            run.finished = true;
+            if (!run.reportReady) {
+              state.textContent = "Review ended before publishing a report (" + event.stopReason + ").";
+              state.dataset.kind = "error";
+            }
+            break;
+          case "error":
+            throw new Error(event.message);
+        }
+      }
+
+      async function runBatch() {
+        const pairs = [[urlInput, workbookInput], ...[...extraReviewPairs.children].map(pair =>
+          [pair.querySelector('input[type="url"]'), pair.querySelector('input[type="file"]')])];
+        for (const [index, [url, workbook]] of pairs.entries()) {
+          const file = workbook.files[0];
+          if (!url.value.trim().toLowerCase().startsWith("https://")) {
+            setStatus("Enter an HTTPS Confluence DR URL for review " + (index + 1) + ".", "error");
+            url.focus();
+            return;
+          }
+          if (!file || !file.name.toLowerCase().endsWith(".xlsx") || file.size > maxWorkbookBytes) {
+            setStatus("Choose an .xlsx workbook up to 10 MiB for review " + (index + 1) + ".", "error");
+            workbook.focus();
+            return;
+          }
+        }
+
+        const controller = new AbortController();
+        activeBatch = { controller };
+        const batchId = crypto.randomUUID();
+        const context = additionalContext.value.trim();
+        const inputs = [...form.elements].filter(input => !input.disabled && input !== cancelButton);
+        inputs.forEach(input => { input.disabled = true; });
+        resetReview();
+        resultPanel.hidden = true;
+        batchResults.replaceChildren();
+        batchResults.hidden = false;
+        cancelButton.textContent = "Cancel batch";
+        cancelButton.hidden = false;
+        setStatus("Running " + pairs.length + " reviews in parallel…");
+
+        try {
+          const finished = await Promise.all(pairs.map(async ([url, workbook], index) => {
+            const file = workbook.files[0];
+            const panel = batchResultTemplate.content.firstElementChild.cloneNode(true);
+            panel.querySelector("h2").textContent = "Review " + (index + 1) + " · " + file.name;
+            batchResults.append(panel);
+            const view = {
+              state: panel.querySelector('[role="status"]'),
+              form: panel.querySelector(".batch-questions"),
+              fields: panel.querySelector(".batch-question-fields"),
+              actions: panel.querySelector(".batch-answer-actions"),
+              error: panel.querySelector('[role="alert"]'),
+              links: panel.querySelector(".batch-report-links")
+            };
+            const run = { controller: new AbortController(), questions: [], view };
+            const abort = () => run.controller.abort();
+            controller.signal.addEventListener("abort", abort, { once: true });
+            view.state.textContent = "Uploading workbook…";
+            try {
+              const response = await fetch("/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  agentName: reviewAgent, batchId, confluenceUrl: url.value.trim(), additionalContext: context,
+                  workbook: { name: file.name, base64: await fileToBase64(file) }
+                }),
+                signal: run.controller.signal
+              });
+              if (!response.ok) throw new Error((await response.json()).error || "Could not start this review.");
+              await readRun(response, run, handleBatchEvent);
+            } catch (failure) {
+              view.state.textContent = controller.signal.aborted ? "Cancelled" : failure.message;
+              if (!controller.signal.aborted) view.state.dataset.kind = "error";
+            } finally {
+              run.questions.length = 0;
+              view.form.hidden = true;
+              controller.signal.removeEventListener("abort", abort);
+              if (!run.finished) abort();
+            }
+            return Boolean(run.reportReady);
+          }));
+          const count = finished.filter(Boolean).length;
+          setStatus((controller.signal.aborted ? "Batch cancelled. " : "") +
+            count + " of " + pairs.length + " reports ready.", !count && !controller.signal.aborted ? "error" : "info");
+        } finally {
+          activeBatch = undefined;
+          cancelButton.hidden = true;
+          cancelButton.textContent = "Cancel run";
+          inputs.forEach(input => { input.disabled = false; });
+          updatePairInputs(true);
+        }
+      }
+
+      addReviewPair.addEventListener("click", addBatchPair);
       agentSelect.addEventListener("change", updateAgentDescription);
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -1655,9 +2247,27 @@
       });
       pdfPrevious.addEventListener("click", () => changePdfPage(-1));
       pdfNext.addEventListener("click", () => changePdfPage(1));
+      workbookPreviewToggle.addEventListener("click", toggleWorkbookPreview);
+      workbookSheet.addEventListener("change", () => {
+        workbookPreviewPage = 0;
+        renderWorkbookPage();
+      });
+      workbookPrevious.addEventListener("click", () => {
+        if (workbookPreviewPage > 0) workbookPreviewPage--;
+        renderWorkbookPage();
+      });
+      workbookNext.addEventListener("click", () => {
+        const rows = workbookPreviewData?.sheets?.[workbookSheet.value]?.rows ?? [];
+        if ((workbookPreviewPage + 1) * workbookPreviewPageSize < rows.length) workbookPreviewPage++;
+        renderWorkbookPage();
+      });
       declineButton.addEventListener("click", () => sendAnswer("decline"));
-      cancelButton.addEventListener("click", () => activeRun?.controller.abort());
+      cancelButton.addEventListener("click", () => (activeBatch ?? activeRun)?.controller.abort());
       clearButton.addEventListener("click", () => {
+        extraReviewPairs.replaceChildren();
+        updatePairInputs(agentSelect.value === reviewAgent);
+        batchResults.replaceChildren();
+        batchResults.hidden = true;
         urlInput.value = "";
         workbookInput.value = "";
         additionalContext.value = "";

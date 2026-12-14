@@ -6,7 +6,7 @@ from unittest.mock import Mock, call, patch
 
 from openpyxl import Workbook
 
-from scripts.fetch_confluence import main as fetch_confluence
+from testcase_reviewer.confluence import main as fetch_confluence
 from testcase_reviewer.review_artifacts import (
     fetch_and_stage_inputs,
     finalize_report,
@@ -275,8 +275,8 @@ class ReviewArtifactsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             with (
-                patch("scripts.fetch_confluence.load_dotenv"),
-                patch("scripts.fetch_confluence.confluence_session", return_value=(session, base)),
+                patch("testcase_reviewer.confluence.load_dotenv"),
+                patch("testcase_reviewer.confluence.confluence_session", return_value=(session, base)),
                 patch("sys.argv", ["fetch_confluence.py", url, "--out", temp_dir, "--download-images"]),
             ):
                 self.assertEqual(fetch_confluence(), 0)
@@ -303,6 +303,7 @@ class ReviewArtifactsTests(unittest.TestCase):
             artifact_dir.mkdir()
             workbook_path = root / "reviewed.xlsx"
             self.make_workbook(workbook_path)
+            self.make_workbook(input_dir / "reviewed_testcases.xlsx")
             (input_dir / "reviewed_testcases.json").write_text(
                 json.dumps(parse_workbook(workbook_path)),
                 encoding="utf-8",
@@ -318,6 +319,7 @@ class ReviewArtifactsTests(unittest.TestCase):
             self.assertTrue(pdf_path.read_bytes().startswith(b"%PDF-"))
             report = json.loads((artifact_dir / "gap_report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["summary"]["testcase_count"], 2)
+            self.assertTrue((artifact_dir / "reviewed_testcases_with_remarks.xlsx").is_file())
 
     def test_finalize_reconciles_requirement_summary_from_coverage(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -327,8 +329,10 @@ class ReviewArtifactsTests(unittest.TestCase):
             artifact_dir = run_dir / "artifact"
             input_dir.mkdir(parents=True)
             artifact_dir.mkdir()
+            workbook_path = input_dir / "reviewed_testcases.xlsx"
+            self.make_workbook(workbook_path)
             (input_dir / "reviewed_testcases.json").write_text(
-                json.dumps({"testcase_count": 0, "testcase_ids": []}),
+                json.dumps(parse_workbook(workbook_path)),
                 encoding="utf-8",
             )
             report = self.make_report("WCRM010203")
@@ -351,6 +355,65 @@ class ReviewArtifactsTests(unittest.TestCase):
             )
             self.assertEqual(finalized_report["summary"]["requirements_reviewed"], 2)
             self.assertEqual(finalized_report["summary"]["requirements_covered"], 1)
+
+    def test_finalize_adds_recommendations_to_affected_testcase_rows_without_changing_input(self):
+        from openpyxl import load_workbook
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            run_dir = root / "WCRM010203"
+            input_dir = run_dir / "input"
+            artifact_dir = run_dir / "artifact"
+            input_dir.mkdir(parents=True)
+            artifact_dir.mkdir()
+            source_workbook = input_dir / "reviewed_testcases.xlsx"
+            self.make_workbook(source_workbook)
+            original_bytes = source_workbook.read_bytes()
+            (input_dir / "reviewed_testcases.json").write_text(
+                json.dumps(parse_workbook(source_workbook)),
+                encoding="utf-8",
+            )
+            report = self.make_report("WCRM010203")
+            report["gaps"][0]["affected_testcase_ids"] = ["FUN-001"]
+            report["gaps"].append(
+                {
+                    "id": "GAP-002",
+                    "severity": "Medium",
+                    "category": "Functional",
+                    "description": "No testcase verifies lookup errors.",
+                    "requirement_evidence": "DR page, Search behavior.",
+                    "testcase_evidence": "No matching case.",
+                    "affected_testcase_ids": ["FUN-001", "FUN-002"],
+                    "recommendation": "Add a testcase for an unknown identifier.",
+                }
+            )
+            report["summary"]["gap_count"] = 2
+            (artifact_dir / "gap_report.json").write_text(json.dumps(report), encoding="utf-8")
+
+            finalize_report(root, "WCRM010203")
+
+            output_path = artifact_dir / "reviewed_testcases_with_remarks.xlsx"
+            output = load_workbook(output_path, data_only=True)
+            try:
+                sheet = output["Functional"]
+                self.assertEqual(sheet.cell(1, 4).value, "Remarks")
+                self.assertEqual(
+                    sheet.cell(2, 4).value,
+                    "Add a positive lookup testcase and verify the returned record.\n"
+                    "Add a testcase for an unknown identifier.",
+                )
+                self.assertEqual(sheet.cell(3, 4).value, "Add a testcase for an unknown identifier.")
+                self.assertEqual(output["Summary"].max_column, 2)
+            finally:
+                output.close()
+            self.assertEqual(source_workbook.read_bytes(), original_bytes)
+            preview = json.loads((artifact_dir / "workbook_preview.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                preview["sheets"]["Functional"]["rows"][0]["Remarks"],
+                "Add a positive lookup testcase and verify the returned record.\n"
+                "Add a testcase for an unknown identifier.",
+            )
+            self.assertEqual(preview["sheets"]["Summary"]["headers"], ["Metric", "Value"])
 
     def test_finalize_rejects_mismatched_gap_count(self):
         with tempfile.TemporaryDirectory() as temp_dir:

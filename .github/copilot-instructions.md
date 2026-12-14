@@ -8,6 +8,6 @@ For `MODE=BROWSER_DR_UI`, use the browser-mode procedure in the Review Testcase 
 - The requirement-grill agents stop after `grill.json` is agreed. This is a handoff, not completion of a Review Testcase Gaps request.
 - For a Review Testcase Gaps request, continue after the grill is agreed by following `.github/agents/review-testcase-gaps.agent.md`.
 - Do not create UI/API contracts or implementation artifacts; testcase gap reports and their PDFs are in scope.
-- Run workflow scripts from `D:\testcase-reviewer`.
-- Read Confluence credentials from the parent `D:\testcase-reviewer\.env`; never print or persist secrets.
+- Run workflow scripts from the testcase-reviewer project root using the Python environment where the project was installed.
+- Read Confluence credentials from the project root `.env`; never print or persist secrets.
 - Preserve source traceability and do not invent requirement decisions.

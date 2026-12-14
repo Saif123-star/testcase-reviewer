@@ -45,6 +45,17 @@ const reviewRegister = {
     ]
 };
 const syntheticPdf = Buffer.from("%PDF-1.7\nsynthetic PDF body\n%%EOF\n");
+const workbookPreview = {
+    testcase_count: 1,
+    testcase_ids: ["TC-001"],
+    sheets: {
+        Cases: {
+            headers: ["Test Case ID", "Remarks"],
+            rows: [{ "Test Case ID": "TC-001", Remarks: "Add the missing testcase." }]
+        }
+    }
+};
+const workbookPreviewBytes = Buffer.from(JSON.stringify(workbookPreview));
 const functionKey = `DRTEST-${randomUUID().replaceAll("-", "").slice(0, 20)}`;
 const savedDr = join(__dirname, "..", "run", functionKey);
 const defaultDr = { version: 1, image: "save.png" };
@@ -74,12 +85,16 @@ const execFile = mock.method(childProcess, "execFile", (command, args, options, 
         mkdirSync(dirname(out), { recursive: true });
         writeFileSync(out, JSON.stringify({ testcase_count: 1, testcase_ids: ["TC-001"], sheets: {} }));
     } else if (operation === "finalize") {
-        const [, root, , key] = flags;
+        const [, root, , key, workbookFlag, workbookPath] = flags;
         assert.equal(key, functionKey);
+        assert.equal(workbookFlag, "--reviewed-xlsx");
+        assert.equal(workbookPath, join(lastRun.directory, "selected-workbook.xlsx"));
         const artifact = join(root, key, "artifact");
         assert.ok(existsSync(join(artifact, "gap_report.json")));
         if (rejectFinalize) return callback(new Error("PDF failed."), "", "Invalid gap report.");
         writeFileSync(join(artifact, "report.pdf"), syntheticPdf);
+        writeFileSync(join(artifact, "reviewed_testcases_with_remarks.xlsx"), workbookBytes(16));
+        writeFileSync(join(artifact, "workbook_preview.json"), workbookPreviewBytes);
     } else {
         assert.fail(`Unexpected operation: ${operation}`);
     }
@@ -346,9 +361,13 @@ async function startBrowserReview(register, signal) {
     return { start, review, events };
 }
 
-test("chooses a model from the signed-in catalog, then waits for answers and serves the PDF", async t => {
+test("chooses a model from the signed-in catalog, then serves both reports and previews the workbook", async t => {
     const { start, review, events } = await startBrowserReview();
-    t.after(() => promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true }));
+    t.after(async () => {
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.xlsx`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.json`), { force: true });
+    });
     assert.deepEqual(review.register, reviewRegister);
     assert.equal(lastRun.turns.length, 2);
     assert.equal(lastRun.selectedModel, "claude-haiku-5.5");
@@ -389,13 +408,18 @@ test("chooses a model from the signed-in catalog, then waits for answers and ser
     assert.equal(existsSync(lastRun.directory), false);
 
     const origin = `http://127.0.0.1:${server.address().port}`;
-    for (const [url, disposition] of [[report.url, "inline"], [report.downloadUrl, "attachment"]]) {
+    for (const [url, disposition, contentType, fileName, expectedContent] of [
+        [report.url, "inline", /application\/pdf/, "testcase-gap-report.pdf", syntheticPdf],
+        [report.downloadUrl, "attachment", /application\/pdf/, "testcase-gap-report.pdf", syntheticPdf],
+        [report.workbookUrl, "attachment", /spreadsheetml\.sheet/, "reviewed-testcases-with-remarks.xlsx", workbookBytes(16)],
+        [report.workbookPreviewUrl, "inline", /application\/json/, "reviewed-testcases-preview.json", workbookPreviewBytes]
+    ]) {
         assert.ok(url.includes(start.runId));
         const response = await fetch(origin + url);
         assert.equal(response.status, 200);
-        assert.match(response.headers.get("content-type"), /application\/pdf/);
-        assert.equal(response.headers.get("content-disposition"), `${disposition}; filename="testcase-gap-report.pdf"`);
-        assert.deepEqual(Buffer.from(await response.arrayBuffer()), syntheticPdf);
+        assert.match(response.headers.get("content-type"), contentType);
+        assert.equal(response.headers.get("content-disposition"), `${disposition}; filename="${fileName}"`);
+        assert.deepEqual(Buffer.from(await response.arrayBuffer()), expectedContent);
     }
     const unknown = await fetch(`${origin}/reports/00000000-0000-0000-0000-000000000000/preview`);
     assert.equal(unknown.status, 404);
@@ -407,7 +431,11 @@ test("keeps the latest complete DR and UI images by key after the run ends", asy
     for (const [version, image] of [[1, "original.png"], [2, "revised.png"]]) {
         nextDr = { version, image };
         const { start, events } = await startBrowserReview(register);
-        t.after(() => promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true }));
+        t.after(async () => {
+            await promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true });
+            await promises.rm(join(__dirname, "..", "reports", `${start.runId}.xlsx`), { force: true });
+            await promises.rm(join(__dirname, "..", "reports", `${start.runId}.json`), { force: true });
+        });
         const output = await Array.fromAsync(events);
         assert.equal(output.at(-2).type, "report");
         assert.deepEqual(output.at(-1), { type: "done", stopReason: "end_turn" });
@@ -454,7 +482,11 @@ test("retries temporary evidence cleanup when Windows reports a busy folder", as
 
     nextDr = { version: 4, image: "cleanup-retry.png" };
     const { start, events } = await startBrowserReview({ ...reviewRegister, questions: [] });
-    t.after(() => promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true }));
+    t.after(async () => {
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.xlsx`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.json`), { force: true });
+    });
     const output = await Array.fromAsync(events);
     assert.equal(output.at(-2).type, "report");
     assert.deepEqual(output.at(-1), { type: "done", stopReason: "end_turn" });
@@ -476,7 +508,7 @@ test("refuses to overwrite a DR evidence folder containing unrelated files", asy
     assert.deepEqual(reviewCommands, ["https://example.test/"]);
 });
 
-test("continues without answers when no conflicts exist and does not expose a failed PDF", async () => {
+test("continues without answers when no conflicts exist and does not expose failed reports", async () => {
     rejectFinalize = true;
     try {
         const { review, events } = await startBrowserReview({ ...reviewRegister, questions: [] });
@@ -485,7 +517,7 @@ test("continues without answers when no conflicts exist and does not expose a fa
         assert.equal((await events.next()).value.type, "output");
         assert.equal((await events.next()).value.phase, "rendering");
         assert.deepEqual((await events.next()).value, {
-            type: "error", message: "Could not generate the validated PDF: Invalid gap report."
+            type: "error", message: "Could not generate the validated PDF and workbook: Invalid gap report."
         });
         assert.equal((await events.next()).done, true);
     } finally {
@@ -496,7 +528,11 @@ test("continues without answers when no conflicts exist and does not expose a fa
 test("retries once when the agent ends without writing the gap report", async t => {
     nextComparisonOutputs = [null];
     const { start, events } = await startBrowserReview({ ...reviewRegister, questions: [] });
-    t.after(() => promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true }));
+    t.after(async () => {
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.xlsx`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.json`), { force: true });
+    });
 
     assert.deepEqual((await events.next()).value, { type: "phase", phase: "comparing" });
     assert.deepEqual((await events.next()).value, { type: "output", text: "Testcases compared." });
@@ -517,7 +553,11 @@ test("repeats clarification for unresolved decisions only, then renders with all
     ];
     nextComparisonOutputs = rounds.map(({ question }) => ({ questions: [{ id, question }] }));
     const { start, review, events } = await startBrowserReview();
-    t.after(() => promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true }));
+    t.after(async () => {
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.pdf`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.xlsx`), { force: true });
+        await promises.rm(join(__dirname, "..", "reports", `${start.runId}.json`), { force: true });
+    });
     const send = (questionId, answers) => submitAnswer(start.runId, questionId, { action: "accept", content: { answers } });
     const resolved = "Enable Save once required fields are filled.";
     const partial = "Return to the results list. Filter behavior needs a stakeholder decision.";

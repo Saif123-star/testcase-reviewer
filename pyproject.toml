@@ -15,10 +15,13 @@ dependencies = [
     "requests>=2.32.0",
     "python-dotenv>=1.0.0",
     "html2text>=2024.2.26",
+    "aiohttp>=3.10,<4",
+    "pypdfium2>=4.30,<6",
 ]
 
 [project.scripts]
 review-artifacts = "testcase_reviewer.review_artifacts:main"
+review-web = "testcase_reviewer.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -381,15 +381,21 @@ app.post("/ask/answer", sameOrigin, (req, res) => {
 app.get("/reports/:runId/:mode", sameOrigin, (req, res, next) => {
     const { runId, mode } = req.params;
     if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(runId) ||
-        !["preview", "download"].includes(mode)) {
+        !["preview", "download", "workbook", "workbook-preview"].includes(mode)) {
         return res.status(404).json({ error: "Review report not found." });
     }
-    res.sendFile(`${runId}.pdf`, {
+    const isWorkbook = mode === "workbook";
+    const isWorkbookPreview = mode === "workbook-preview";
+    const extension = isWorkbookPreview ? "json" : isWorkbook ? "xlsx" : "pdf";
+    const downloadName = isWorkbookPreview
+        ? "reviewed-testcases-preview.json"
+        : isWorkbook ? "reviewed-testcases-with-remarks.xlsx" : "testcase-gap-report.pdf";
+    res.sendFile(`${runId}.${extension}`, {
         root: REPORTS_DIR,
         cacheControl: false,
         headers: {
             "Cache-Control": "no-store",
-            "Content-Disposition": `${mode === "download" ? "attachment" : "inline"}; filename="testcase-gap-report.pdf"`,
+            "Content-Disposition": `${mode === "preview" || isWorkbookPreview ? "inline" : "attachment"}; filename="${downloadName}"`,
             "X-Content-Type-Options": "nosniff",
             "X-Frame-Options": "SAMEORIGIN"
         }
